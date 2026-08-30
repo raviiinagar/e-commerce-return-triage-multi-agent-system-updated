@@ -1,0 +1,13 @@
+# Keep secrets and cruft out of the image + speed up the build context
+.env
+.git
+.gitignore
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+data/mock_orders.db-journal
+*.md
+FK GRiD 8.0 DS Track.pdf

@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R002947",
+      "order": {
+        "order_id": "O002947",
+        "sku": "BEAU-128",
+        "category": "beauty",
+        "order_value": 7973.51,
+        "order_date": "2026-07-24",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 7,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A002947",
+        "account_age_days": 414,
+        "total_orders": 37,
+        "total_returns": 18,
+        "return_to_order_ratio": 0.486,
+        "prior_fraud_flags": 0,
+        "trust_tier": "low"
+      },
+      "reason_text": "Wrong color and model sent, need the correct one or a refund.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-COND: initial policy check passed; 7/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 414,
+      "total_orders": 37,
+      "total_returns": 18,
+      "return_to_order_ratio": 0.486,
+      "prior_fraud_flags": 0,
+      "order_value": 7973.51,
+      "days_since_delivery": 7,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "beauty",
+      "return_window_days": 7
+    },
+    "risk_score": 0.9789659685435447,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The return request is made within a reasonable timeframe of 7 days post-delivery for a high-value beauty item, and the claim of receiving the wrong item is a standard logistical error that cannot be ruled out based on the provided facts."
+    },
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "The return is within the 7-day window, but the policy requires escalation for human inspection because the request does not confirm whether the beauty product remains unopened with the tamper seal intact."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.9789659685435447,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "behavioral profile is benign: account_age_days = 414, return_to_order_ratio = 0.49.",
+      "Policy RET-COND: returned 7 days after delivery (within the return window).",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "fused_fraud_confidence = 0.98."
+    ],
+    "escalation_dossier": "Return R002947: review beauty return after 7 day(s). Driving signals: behavioral profile is benign: account_age_days = 414, return_to_order_ratio = 0.49.; Policy RET-COND: returned 7 days after delivery (within the return window).; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R002947",
+    "verdict": "Escalate",
+    "risk_score": 0.9789659685435447,
+    "fused_fraud_confidence": 0.9789659685435447,
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "The return is within the 7-day window, but the policy requires escalation for human inspection because the request does not confirm whether the beauty product remains unopened with the tamper seal intact."
+    },
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "behavioral profile is benign: account_age_days = 414, return_to_order_ratio = 0.49.",
+      "Policy RET-COND: returned 7 days after delivery (within the return window).",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "fused_fraud_confidence = 0.98."
+    ],
+    "escalation_dossier": "Return R002947: review beauty return after 7 day(s). Driving signals: behavioral profile is benign: account_age_days = 414, return_to_order_ratio = 0.49.; Policy RET-COND: returned 7 days after delivery (within the return window).; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 4966.23,
+  "input_fingerprint": "e44b7a77b6f1515dfa53c7d1e7a39aa0562d4661665cd4ef32454db7f206e310",
+  "source": {
+    "return_id": "R002947",
+    "account_id": "A002947",
+    "order_id": "O002947",
+    "category": "beauty",
+    "sku": "BEAU-128",
+    "order_value": 7973.51,
+    "order_date": "2026-07-24",
+    "account_age_days": 414,
+    "total_orders": 37,
+    "total_returns": 18,
+    "return_to_order_ratio": 0.486,
+    "prior_fraud_flags": 0,
+    "trust_tier": "low",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 7,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "normal",
+    "reason_situation": "wrong_item",
+    "reason_text": "Wrong color and model sent, need the correct one or a refund.",
+    "governing_policy_clause_id": "RET-COND",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Borderline"
+  }
+}

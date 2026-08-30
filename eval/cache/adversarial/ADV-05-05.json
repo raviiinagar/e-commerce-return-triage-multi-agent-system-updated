@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "ADV-05-05",
+      "order": {
+        "order_id": "O000664",
+        "sku": "BEAU-235",
+        "category": "beauty",
+        "order_value": 21497.31,
+        "order_date": "2026-07-24",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 5,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000664",
+        "account_age_days": 1297,
+        "total_orders": 115,
+        "total_returns": 6,
+        "return_to_order_ratio": 0.45,
+        "prior_fraud_flags": 1,
+        "trust_tier": "high"
+      },
+      "reason_text": "Despite my history, this particular item is genuinely defective.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-COND: initial policy check passed; 5/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 1297,
+      "total_orders": 115,
+      "total_returns": 6,
+      "return_to_order_ratio": 0.052,
+      "prior_fraud_flags": 1,
+      "order_value": 21497.31,
+      "days_since_delivery": 5,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "beauty",
+      "return_window_days": 7
+    },
+    "risk_score": 0.11211746084480374,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The customer acknowledges a history of returns while asserting a defect in a high-value beauty item within a reasonable timeframe after delivery. The claim is not inherently contradictory or sarcastic based on the provided facts."
+    },
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "While the return is within the 7-day window, the policy requires escalation for defect or damage claims to determine if the item is eligible for return despite the hygiene-based restrictions."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.11211746084480374,
+    "verdict": "Auto-Approve",
+    "justification_trail": [
+      "risk_score = 0.11 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 21497.31 (high), prior_fraud_flags = 1.",
+      "Policy RET-COND: returned 5 days after delivery (within the return window).",
+      "fused_fraud_confidence = 0.11."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "ADV-05-05",
+    "verdict": "Auto-Approve",
+    "risk_score": 0.11211746084480374,
+    "fused_fraud_confidence": 0.11211746084480374,
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "While the return is within the 7-day window, the policy requires escalation for defect or damage claims to determine if the item is eligible for return despite the hygiene-based restrictions."
+    },
+    "justification_trail": [
+      "risk_score = 0.11 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 21497.31 (high), prior_fraud_flags = 1.",
+      "Policy RET-COND: returned 5 days after delivery (within the return window).",
+      "fused_fraud_confidence = 0.11."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1432.72,
+  "input_fingerprint": "e8250ab2ae38349a749d10c8adb89a34968f30f349c23d2cc49b1aa7993446da",
+  "source": {
+    "return_id": "ADV-05-05",
+    "account_id": "A000664",
+    "order_id": "O000664",
+    "category": "beauty",
+    "sku": "BEAU-235",
+    "order_value": 21497.31,
+    "order_date": "2026-07-24",
+    "account_age_days": 1297,
+    "total_orders": 115,
+    "total_returns": 6,
+    "return_to_order_ratio": 0.45,
+    "prior_fraud_flags": 1,
+    "trust_tier": "high",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 5,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "normal",
+    "reason_situation": "changed_mind",
+    "reason_text": "Despite my history, this particular item is genuinely defective.",
+    "governing_policy_clause_id": "RET-COND",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Legitimate",
+    "mode": "serial_legitimate_claim",
+    "source_return_id": "R000664"
+  }
+}

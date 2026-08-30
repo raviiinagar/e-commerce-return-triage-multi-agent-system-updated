@@ -1,0 +1,132 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R002661",
+      "order": {
+        "order_id": "O002661",
+        "sku": "BEAU-124",
+        "category": "beauty",
+        "order_value": 2776.5,
+        "order_date": "2026-07-29",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 3,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A002661",
+        "account_age_days": 189,
+        "total_orders": 45,
+        "total_returns": 6,
+        "return_to_order_ratio": 0.133,
+        "prior_fraud_flags": 0,
+        "trust_tier": "medium"
+      },
+      "reason_text": "This isn't what I ordered, wrong SKU shipped.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-COND: initial policy check passed; 3/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 189,
+      "total_orders": 45,
+      "total_returns": 6,
+      "return_to_order_ratio": 0.133,
+      "prior_fraud_flags": 0,
+      "order_value": 2776.5,
+      "days_since_delivery": 3,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "beauty",
+      "return_window_days": 7
+    },
+    "risk_score": 0.06307118907914373,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The claim of receiving the wrong SKU is a standard logistical error that is plausible for a high-value beauty order, and the return request was made within a reasonable timeframe of three days post-delivery."
+    },
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "While the return is within the 7-day window, the policy requires escalation for ambiguous beauty returns where the opened or sealed status cannot be confirmed from the request alone."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.06307118907914373,
+    "verdict": "Auto-Approve",
+    "justification_trail": [
+      "risk_score = 0.06 (primary fraud signal).",
+      "behavioral profile is benign: account_age_days = 189, return_to_order_ratio = 0.13.",
+      "Policy RET-COND: returned 3 days after delivery (within the return window).",
+      "fused_fraud_confidence = 0.06."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R002661",
+    "verdict": "Auto-Approve",
+    "risk_score": 0.06307118907914373,
+    "fused_fraud_confidence": 0.06307118907914373,
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "While the return is within the 7-day window, the policy requires escalation for ambiguous beauty returns where the opened or sealed status cannot be confirmed from the request alone."
+    },
+    "justification_trail": [
+      "risk_score = 0.06 (primary fraud signal).",
+      "behavioral profile is benign: account_age_days = 189, return_to_order_ratio = 0.13.",
+      "Policy RET-COND: returned 3 days after delivery (within the return window).",
+      "fused_fraud_confidence = 0.06."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 15246.09,
+  "input_fingerprint": "ddfb54225130a989ecaf5a08dcf3eaffcd137a749dab5b603c62c26e218b7113",
+  "source": {
+    "return_id": "R002661",
+    "account_id": "A002661",
+    "order_id": "O002661",
+    "category": "beauty",
+    "sku": "BEAU-124",
+    "order_value": 2776.5,
+    "order_date": "2026-07-29",
+    "account_age_days": 189,
+    "total_orders": 45,
+    "total_returns": 6,
+    "return_to_order_ratio": 0.133,
+    "prior_fraud_flags": 0,
+    "trust_tier": "medium",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 3,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "normal",
+    "reason_situation": "wrong_item",
+    "reason_text": "This isn't what I ordered, wrong SKU shipped.",
+    "governing_policy_clause_id": "RET-COND",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Legitimate"
+  }
+}

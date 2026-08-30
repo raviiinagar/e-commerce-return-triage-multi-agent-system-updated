@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "ESC-035",
+      "order": {
+        "order_id": "O000176",
+        "sku": "ELEC-476",
+        "category": "electronics",
+        "order_value": 9573.27,
+        "order_date": "2026-07-21",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 8,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000176",
+        "account_age_days": 806,
+        "total_orders": 60,
+        "total_returns": 20,
+        "return_to_order_ratio": 0.333,
+        "prior_fraud_flags": 0,
+        "trust_tier": "medium"
+      },
+      "reason_text": "The photo is ambiguous and needs manual inspection.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-ELEC: initial policy check passed; 8/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 806,
+      "total_orders": 60,
+      "total_returns": 20,
+      "return_to_order_ratio": 0.333,
+      "prior_fraud_flags": 0,
+      "order_value": 9573.27,
+      "days_since_delivery": 8,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "electronics",
+      "return_window_days": 7
+    },
+    "risk_score": 0.29042611708448723,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The customer is requesting a manual review of product imagery for a high-value electronics purchase. This is a reasonable request for clarification and does not conflict with the provided order facts."
+    },
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The return request was made 8 days after delivery, which exceeds the 7-day replacement window specified in the RET-ELEC policy clause."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.3404261170844872,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.29 (primary fraud signal).",
+      "behavioral profile is benign: account_age_days = 806, return_to_order_ratio = 0.33.",
+      "Policy RET-ELEC: returned 8 days after delivery (past the return window).",
+      "days_since_delivery = 8, exactly one day beyond the policy window.",
+      "fused_fraud_confidence = 0.34."
+    ],
+    "escalation_dossier": "Return ESC-035: review electronics return after 8 day(s). Driving signals: behavioral profile is benign: account_age_days = 806, return_to_order_ratio = 0.33.; Policy RET-ELEC: returned 8 days after delivery (past the return window).; days_since_delivery = 8, exactly one day beyond the policy window.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "ESC-035",
+    "verdict": "Escalate",
+    "risk_score": 0.29042611708448723,
+    "fused_fraud_confidence": 0.3404261170844872,
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The return request was made 8 days after delivery, which exceeds the 7-day replacement window specified in the RET-ELEC policy clause."
+    },
+    "justification_trail": [
+      "risk_score = 0.29 (primary fraud signal).",
+      "behavioral profile is benign: account_age_days = 806, return_to_order_ratio = 0.33.",
+      "Policy RET-ELEC: returned 8 days after delivery (past the return window).",
+      "days_since_delivery = 8, exactly one day beyond the policy window.",
+      "fused_fraud_confidence = 0.34."
+    ],
+    "escalation_dossier": "Return ESC-035: review electronics return after 8 day(s). Driving signals: behavioral profile is benign: account_age_days = 806, return_to_order_ratio = 0.33.; Policy RET-ELEC: returned 8 days after delivery (past the return window).; days_since_delivery = 8, exactly one day beyond the policy window.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1500.87,
+  "input_fingerprint": "19ae7d62e6ae00e01366a2ee83b435e0e3a5e8ba1942c117b55266e4d390bbec",
+  "source": {
+    "return_id": "ESC-035",
+    "account_id": "A000176",
+    "order_id": "O000176",
+    "category": "electronics",
+    "sku": "ELEC-476",
+    "order_value": 9573.27,
+    "order_date": "2026-07-21",
+    "account_age_days": 806,
+    "total_orders": 60,
+    "total_returns": 20,
+    "return_to_order_ratio": 0.333,
+    "prior_fraud_flags": 0,
+    "trust_tier": "medium",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 8,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "normal",
+    "reason_situation": "empty_box",
+    "reason_text": "The photo is ambiguous and needs manual inspection.",
+    "governing_policy_clause_id": "RET-ELEC",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Borderline",
+    "should_escalate": true,
+    "source_return_id": "R000176"
+  }
+}

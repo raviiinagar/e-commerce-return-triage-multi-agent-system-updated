@@ -1,0 +1,140 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R004493",
+      "order": {
+        "order_id": "O004493",
+        "sku": "BEAU-601",
+        "category": "beauty",
+        "order_value": 2293.37,
+        "order_date": "2026-07-28",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 4,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A004493",
+        "account_age_days": 1058,
+        "total_orders": 32,
+        "total_returns": 3,
+        "return_to_order_ratio": 0.094,
+        "prior_fraud_flags": 1,
+        "trust_tier": "high"
+      },
+      "reason_text": "The box arrived but there was no product inside, only packaging.",
+      "image_ref": "img_652efe1a.jpg",
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-COND: initial policy check passed; 4/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 1058,
+      "total_orders": 32,
+      "total_returns": 3,
+      "return_to_order_ratio": 0.094,
+      "prior_fraud_flags": 1,
+      "order_value": 2293.37,
+      "days_since_delivery": 4,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "beauty",
+      "return_window_days": 7
+    },
+    "risk_score": 0.23444552103912822,
+    "text_analysis": {
+      "implausible": true,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The claim involves a high-value item (2293.37) missing from a delivered package. Given the high value, such shipments typically undergo weight verification and security protocols, making the report of an empty box upon delivery statistically unlikely without evidence of tampering."
+    },
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "The return involves a claim of missing contents rather than a standard condition assessment, and per the policy, ambiguous beauty returns should be escalated for human inspection."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.3344455210391282,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.23 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "Policy RET-COND: returned 4 days after delivery (within the return window).",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+      "account_age_days = 1058 (> 90) and risk_score = 0.23, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+      "fused_fraud_confidence = 0.33."
+    ],
+    "escalation_dossier": "Return R004493: review beauty return after 4 day(s). Driving signals: notable order/account attributes (context for the risk score): prior_fraud_flags = 1.; text_analysis.implausible = true (raises fraud confidence).; Policy RET-COND: returned 4 days after delivery (within the return window).; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.; Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.; account_age_days = 1058 (> 90) and risk_score = 0.23, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R004493",
+    "verdict": "Escalate",
+    "risk_score": 0.23444552103912822,
+    "fused_fraud_confidence": 0.3344455210391282,
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "The return involves a claim of missing contents rather than a standard condition assessment, and per the policy, ambiguous beauty returns should be escalated for human inspection."
+    },
+    "justification_trail": [
+      "risk_score = 0.23 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "Policy RET-COND: returned 4 days after delivery (within the return window).",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+      "account_age_days = 1058 (> 90) and risk_score = 0.23, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+      "fused_fraud_confidence = 0.33."
+    ],
+    "escalation_dossier": "Return R004493: review beauty return after 4 day(s). Driving signals: notable order/account attributes (context for the risk score): prior_fraud_flags = 1.; text_analysis.implausible = true (raises fraud confidence).; Policy RET-COND: returned 4 days after delivery (within the return window).; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.; Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.; account_age_days = 1058 (> 90) and risk_score = 0.23, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 2694.97,
+  "input_fingerprint": "f15013ad3e835a365a21681936e102af0a8d7394cc68623001c4bd5860c7437a",
+  "source": {
+    "return_id": "R004493",
+    "account_id": "A004493",
+    "order_id": "O004493",
+    "category": "beauty",
+    "sku": "BEAU-601",
+    "order_value": 2293.37,
+    "order_date": "2026-07-28",
+    "account_age_days": 1058,
+    "total_orders": 32,
+    "total_returns": 3,
+    "return_to_order_ratio": 0.094,
+    "prior_fraud_flags": 1,
+    "trust_tier": "high",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 4,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": "img_652efe1a.jpg",
+    "reason_tone": "normal",
+    "reason_situation": "empty_box",
+    "reason_text": "The box arrived but there was no product inside, only packaging.",
+    "governing_policy_clause_id": "RET-COND",
+    "fraud_archetype": "empty_box",
+    "scenario_archetype": "none",
+    "true_nature": "Fraud"
+  }
+}

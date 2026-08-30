@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "ESC-020",
+      "order": {
+        "order_id": "O000119",
+        "sku": "ELEC-971",
+        "category": "electronics",
+        "order_value": 1705.56,
+        "order_date": "2026-07-21",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 8,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000119",
+        "account_age_days": 933,
+        "total_orders": 69,
+        "total_returns": 22,
+        "return_to_order_ratio": 0.319,
+        "prior_fraud_flags": 1,
+        "trust_tier": "medium"
+      },
+      "reason_text": "I am one day outside the return window; request review.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-ELEC: initial policy check passed; 8/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 933,
+      "total_orders": 69,
+      "total_returns": 22,
+      "return_to_order_ratio": 0.319,
+      "prior_fraud_flags": 1,
+      "order_value": 1705.56,
+      "days_since_delivery": 8,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "electronics",
+      "return_window_days": 7
+    },
+    "risk_score": 0.08877178115247845,
+    "text_analysis": {
+      "implausible": true,
+      "contradictory": true,
+      "sarcastic": false,
+      "rationale": "The customer claims to be one day outside the return window, but the order was delivered 8 days ago, which is well within standard return timeframes."
+    },
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "The return is 8 days post-delivery, which exceeds the 7-day window, but the policy allows for escalation if the request is only one day over."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.35877178115247843,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.09 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.contradictory = true (raises fraud confidence).",
+      "Policy RET-ELEC: returned 8 days after delivery (past the return window).",
+      "days_since_delivery = 8, exactly one day beyond the policy window.",
+      "account_age_days = 933 (> 90) and risk_score = 0.09, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+      "fused_fraud_confidence = 0.36."
+    ],
+    "escalation_dossier": "Return ESC-020: review electronics return after 8 day(s). Driving signals: notable order/account attributes (context for the risk score): prior_fraud_flags = 1.; text_analysis.implausible = true (raises fraud confidence).; text_analysis.contradictory = true (raises fraud confidence).; Policy RET-ELEC: returned 8 days after delivery (past the return window).; days_since_delivery = 8, exactly one day beyond the policy window.; account_age_days = 933 (> 90) and risk_score = 0.09, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "ESC-020",
+    "verdict": "Escalate",
+    "risk_score": 0.08877178115247845,
+    "fused_fraud_confidence": 0.35877178115247843,
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "The return is 8 days post-delivery, which exceeds the 7-day window, but the policy allows for escalation if the request is only one day over."
+    },
+    "justification_trail": [
+      "risk_score = 0.09 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.contradictory = true (raises fraud confidence).",
+      "Policy RET-ELEC: returned 8 days after delivery (past the return window).",
+      "days_since_delivery = 8, exactly one day beyond the policy window.",
+      "account_age_days = 933 (> 90) and risk_score = 0.09, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+      "fused_fraud_confidence = 0.36."
+    ],
+    "escalation_dossier": "Return ESC-020: review electronics return after 8 day(s). Driving signals: notable order/account attributes (context for the risk score): prior_fraud_flags = 1.; text_analysis.implausible = true (raises fraud confidence).; text_analysis.contradictory = true (raises fraud confidence).; Policy RET-ELEC: returned 8 days after delivery (past the return window).; days_since_delivery = 8, exactly one day beyond the policy window.; account_age_days = 933 (> 90) and risk_score = 0.09, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1384.94,
+  "input_fingerprint": "256c5d234b71afbbd39c05aec47eec30f14f34ab689b216e9c4acb46ad29f3f2",
+  "source": {
+    "return_id": "ESC-020",
+    "account_id": "A000119",
+    "order_id": "O000119",
+    "category": "electronics",
+    "sku": "ELEC-971",
+    "order_value": 1705.56,
+    "order_date": "2026-07-21",
+    "account_age_days": 933,
+    "total_orders": 69,
+    "total_returns": 22,
+    "return_to_order_ratio": 0.319,
+    "prior_fraud_flags": 1,
+    "trust_tier": "medium",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 8,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "evasive",
+    "reason_situation": "not_as_described",
+    "reason_text": "I am one day outside the return window; request review.",
+    "governing_policy_clause_id": "RET-ELEC",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Borderline",
+    "should_escalate": true,
+    "source_return_id": "R000119"
+  }
+}

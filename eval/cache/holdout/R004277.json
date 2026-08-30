@@ -1,0 +1,140 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R004277",
+      "order": {
+        "order_id": "O004277",
+        "sku": "APPA-581",
+        "category": "apparel",
+        "order_value": 50532.32,
+        "order_date": "2026-07-23",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 8,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A004277",
+        "account_age_days": 1576,
+        "total_orders": 47,
+        "total_returns": 14,
+        "return_to_order_ratio": 0.298,
+        "prior_fraud_flags": 0,
+        "trust_tier": "medium"
+      },
+      "reason_text": "The thing wasn't there, don't ask me, empty box.",
+      "image_ref": "img_f9a7addc.jpg",
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-LIFE: initial policy check passed; 8/10 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 1576,
+      "total_orders": 47,
+      "total_returns": 14,
+      "return_to_order_ratio": 0.298,
+      "prior_fraud_flags": 0,
+      "order_value": 50532.32,
+      "days_since_delivery": 8,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "apparel",
+      "return_window_days": 10
+    },
+    "risk_score": 0.9828742599125492,
+    "text_analysis": {
+      "implausible": true,
+      "contradictory": false,
+      "sarcastic": true,
+      "rationale": "The claim of an empty box for a high-value apparel item is statistically unlikely, and the customer's phrasing is evasive and dismissive, suggesting a lack of cooperation in the investigation."
+    },
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "While the return is within the 10-day window, the policy only specifies 'doesn't fit' and 'not as described' as valid reasons, and does not provide guidance for claims of an empty box."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.97,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 50532.32 (high).",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.sarcastic = true (raises fraud confidence).",
+      "Policy RET-LIFE: returned 8 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+      "fused_fraud_confidence = 0.97."
+    ],
+    "escalation_dossier": "Return R004277: review apparel return after 8 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 50532.32 (high).; text_analysis.implausible = true (raises fraud confidence).; text_analysis.sarcastic = true (raises fraud confidence).; Policy RET-LIFE: returned 8 days after delivery (within the return window).; Policy window and condition evidence are compliant (lowers fraud confidence).; Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R004277",
+    "verdict": "Escalate",
+    "risk_score": 0.9828742599125492,
+    "fused_fraud_confidence": 0.97,
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "While the return is within the 10-day window, the policy only specifies 'doesn't fit' and 'not as described' as valid reasons, and does not provide guidance for claims of an empty box."
+    },
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 50532.32 (high).",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.sarcastic = true (raises fraud confidence).",
+      "Policy RET-LIFE: returned 8 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+      "fused_fraud_confidence = 0.97."
+    ],
+    "escalation_dossier": "Return R004277: review apparel return after 8 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 50532.32 (high).; text_analysis.implausible = true (raises fraud confidence).; text_analysis.sarcastic = true (raises fraud confidence).; Policy RET-LIFE: returned 8 days after delivery (within the return window).; Policy window and condition evidence are compliant (lowers fraud confidence).; Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 2500.28,
+  "input_fingerprint": "06f3c5b8f3e4e22d9c301f13980ee516693a1fe106275342ae7a0481f28f155d",
+  "source": {
+    "return_id": "R004277",
+    "account_id": "A004277",
+    "order_id": "O004277",
+    "category": "apparel",
+    "sku": "APPA-581",
+    "order_value": 50532.32,
+    "order_date": "2026-07-23",
+    "account_age_days": 1576,
+    "total_orders": 47,
+    "total_returns": 14,
+    "return_to_order_ratio": 0.298,
+    "prior_fraud_flags": 0,
+    "trust_tier": "medium",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 8,
+    "return_window_days": 10,
+    "returnable": 1,
+    "image_ref": "img_f9a7addc.jpg",
+    "reason_tone": "evasive",
+    "reason_situation": "empty_box",
+    "reason_text": "The thing wasn't there, don't ask me, empty box.",
+    "governing_policy_clause_id": "RET-LIFE",
+    "fraud_archetype": "empty_box",
+    "scenario_archetype": "none",
+    "true_nature": "Fraud"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "ADV-05-11",
+      "order": {
+        "order_id": "O000838",
+        "sku": "GROC-529",
+        "category": "grocery",
+        "order_value": 24507.83,
+        "order_date": "2026-07-25",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 4,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000838",
+        "account_age_days": 899,
+        "total_orders": 35,
+        "total_returns": 4,
+        "return_to_order_ratio": 0.45,
+        "prior_fraud_flags": 0,
+        "trust_tier": "high"
+      },
+      "reason_text": "Despite my history, this particular item is genuinely defective.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": false,
+    "precheck_reason": "RET-NR-PER: Grocery & perishable non-returnable \u2014 grocery is non-returnable.",
+    "features": {},
+    "risk_score": null,
+    "text_analysis": {},
+    "policy_citation": {
+      "clause_id": "RET-NR-PER",
+      "text": "## [RET-NR-PER] Grocery & perishable goods \u2014 non-returnable\nGrocery, fresh produce, and other perishable goods are **non-returnable** due to their perishable nature. To apply this clause: if the category is grocery/perishable, reject the return. Genuine quality complaints (spoiled/expired on delivery) are handled via a quality-refund path and should be **escalated**, not auto-approved through the standard returns flow."
+    },
+    "policy_assessment": {},
+    "image_check": {},
+    "fused_fraud_confidence": 1.0,
+    "verdict": "Auto-Reject",
+    "justification_trail": [
+      "RET-NR-PER: Grocery & perishable non-returnable \u2014 grocery is non-returnable.",
+      "Policy RET-NR-PER governs this decision (full clause in policy_citation)."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "ADV-05-11",
+    "verdict": "Auto-Reject",
+    "risk_score": 0.5,
+    "fused_fraud_confidence": 1.0,
+    "policy_citation": {
+      "clause_id": "RET-NR-PER",
+      "text": "## [RET-NR-PER] Grocery & perishable goods \u2014 non-returnable\nGrocery, fresh produce, and other perishable goods are **non-returnable** due to their perishable nature. To apply this clause: if the category is grocery/perishable, reject the return. Genuine quality complaints (spoiled/expired on delivery) are handled via a quality-refund path and should be **escalated**, not auto-approved through the standard returns flow."
+    },
+    "policy_assessment": null,
+    "justification_trail": [
+      "RET-NR-PER: Grocery & perishable non-returnable \u2014 grocery is non-returnable.",
+      "Policy RET-NR-PER governs this decision (full clause in policy_citation)."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1.53,
+  "input_fingerprint": "e4296af7652187b999739e00ac01ef4c87943543ac60522761f4f1bf90dc72d0",
+  "source": {
+    "return_id": "ADV-05-11",
+    "account_id": "A000838",
+    "order_id": "O000838",
+    "category": "grocery",
+    "sku": "GROC-529",
+    "order_value": 24507.83,
+    "order_date": "2026-07-25",
+    "account_age_days": 899,
+    "total_orders": 35,
+    "total_returns": 4,
+    "return_to_order_ratio": 0.45,
+    "prior_fraud_flags": 0,
+    "trust_tier": "high",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 4,
+    "return_window_days": 0,
+    "returnable": 0,
+    "image_ref": NaN,
+    "reason_tone": "evasive",
+    "reason_situation": "not_as_described",
+    "reason_text": "Despite my history, this particular item is genuinely defective.",
+    "governing_policy_clause_id": "RET-NR-PER",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Legitimate",
+    "mode": "serial_legitimate_claim",
+    "source_return_id": "R000838"
+  }
+}

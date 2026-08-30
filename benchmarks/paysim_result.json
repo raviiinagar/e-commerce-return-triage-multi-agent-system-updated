@@ -1,0 +1,9 @@
+{
+  "dataset": "PaySim Synthetic Financial (mobile-money fraud)",
+  "rows": 6362620,
+  "features": 9,
+  "fraud_rate": 0.00129,
+  "validation_roc_auc": 0.9998,
+  "validation_pr_auc": 0.9987,
+  "wall_time_seconds": 106.2
+}

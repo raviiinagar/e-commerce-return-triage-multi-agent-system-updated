@@ -1,0 +1,140 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R005595",
+      "order": {
+        "order_id": "O005595",
+        "sku": "BEAU-671",
+        "category": "beauty",
+        "order_value": 50144.41,
+        "order_date": "2026-07-29",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 2,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A005595",
+        "account_age_days": 1030,
+        "total_orders": 64,
+        "total_returns": 6,
+        "return_to_order_ratio": 0.094,
+        "prior_fraud_flags": 0,
+        "trust_tier": "high"
+      },
+      "reason_text": "Something about an empty package, just refund me.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-COND: initial policy check passed; 2/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 1030,
+      "total_orders": 64,
+      "total_returns": 6,
+      "return_to_order_ratio": 0.094,
+      "prior_fraud_flags": 0,
+      "order_value": 50144.41,
+      "days_since_delivery": 2,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "beauty",
+      "return_window_days": 7
+    },
+    "risk_score": 0.9830360172822653,
+    "text_analysis": {
+      "implausible": true,
+      "contradictory": false,
+      "sarcastic": true,
+      "rationale": "The high-value nature of the order combined with the vague, dismissive phrasing 'Something about an empty package' and the demand for an immediate refund makes the claim appear evasive and lacking in necessary detail for a high-value loss report."
+    },
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "While the return is within the 7-day window, the customer's claim of an empty package is ambiguous regarding the condition of the product and its tamper seal, requiring escalation per the RET-COND policy."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 1.0,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 50144.41 (high).",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.sarcastic = true (raises fraud confidence).",
+      "Policy RET-COND: returned 2 days after delivery (within the return window).",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+      "fused_fraud_confidence = 1.00."
+    ],
+    "escalation_dossier": "Return R005595: review beauty return after 2 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 50144.41 (high).; text_analysis.implausible = true (raises fraud confidence).; text_analysis.sarcastic = true (raises fraud confidence).; Policy RET-COND: returned 2 days after delivery (within the return window).; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.; Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R005595",
+    "verdict": "Escalate",
+    "risk_score": 0.9830360172822653,
+    "fused_fraud_confidence": 1.0,
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "While the return is within the 7-day window, the customer's claim of an empty package is ambiguous regarding the condition of the product and its tamper seal, requiring escalation per the RET-COND policy."
+    },
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 50144.41 (high).",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.sarcastic = true (raises fraud confidence).",
+      "Policy RET-COND: returned 2 days after delivery (within the return window).",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+      "fused_fraud_confidence = 1.00."
+    ],
+    "escalation_dossier": "Return R005595: review beauty return after 2 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 50144.41 (high).; text_analysis.implausible = true (raises fraud confidence).; text_analysis.sarcastic = true (raises fraud confidence).; Policy RET-COND: returned 2 days after delivery (within the return window).; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.; Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1505.67,
+  "input_fingerprint": "708c181d44a17265f07632dacc7f458071890a4b9c00271996d4341aca8c39f3",
+  "source": {
+    "return_id": "R005595",
+    "account_id": "A005595",
+    "order_id": "O005595",
+    "category": "beauty",
+    "sku": "BEAU-671",
+    "order_value": 50144.41,
+    "order_date": "2026-07-29",
+    "account_age_days": 1030,
+    "total_orders": 64,
+    "total_returns": 6,
+    "return_to_order_ratio": 0.094,
+    "prior_fraud_flags": 0,
+    "trust_tier": "high",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 2,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "evasive",
+    "reason_situation": "empty_box",
+    "reason_text": "Something about an empty package, just refund me.",
+    "governing_policy_clause_id": "RET-COND",
+    "fraud_archetype": "empty_box",
+    "scenario_archetype": "none",
+    "true_nature": "Fraud"
+  }
+}

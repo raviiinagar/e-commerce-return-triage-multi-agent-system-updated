@@ -1,0 +1,10 @@
+{
+  "name": "return-triage-docs",
+  "private": true,
+  "scripts": {
+    "generate:failure-analysis": "node scripts/generate_failure_analysis.js"
+  },
+  "devDependencies": {
+    "docx": "9.7.1"
+  }
+}

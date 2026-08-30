@@ -1,0 +1,144 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R001274",
+      "order": {
+        "order_id": "O001274",
+        "sku": "ELEC-253",
+        "category": "electronics",
+        "order_value": 50162.14,
+        "order_date": "2026-07-24",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 6,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A001274",
+        "account_age_days": 2225,
+        "total_orders": 41,
+        "total_returns": 4,
+        "return_to_order_ratio": 0.098,
+        "prior_fraud_flags": 1,
+        "trust_tier": "high"
+      },
+      "reason_text": "Best empty box I've ever received, truly. Money back please.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-ELEC: initial policy check passed; 6/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 2225,
+      "total_orders": 41,
+      "total_returns": 4,
+      "return_to_order_ratio": 0.098,
+      "prior_fraud_flags": 1,
+      "order_value": 50162.14,
+      "days_since_delivery": 6,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "electronics",
+      "return_window_days": 7
+    },
+    "risk_score": 0.9847953252006882,
+    "text_analysis": {
+      "implausible": true,
+      "contradictory": false,
+      "sarcastic": true,
+      "rationale": "The customer claims to have received an empty box for a high-value electronics order, which is highly unlikely for a shipment of this cost. The tone is explicitly sarcastic, using irony to describe the empty box as the 'best' they have ever received."
+    },
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The policy clause [RET-ELEC] specifies that eligible returns are for replacement only, whereas the customer is requesting a refund for an empty box."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.97,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 50162.14 (high), prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.sarcastic = true (raises fraud confidence).",
+      "Policy RET-ELEC: returned 6 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+      "days_remaining_in_window = 1; high-value/event-adjacent order returned near the end of the return window \u2014 late-return wardrobing risk, routing to human review.",
+      "Electronics are replacement-only under RET-ELEC; the stated reason is not a physical defect / DOA / wrong-item, so it is directed to the brand service centre \u2014 routing to human review.",
+      "fused_fraud_confidence = 0.97."
+    ],
+    "escalation_dossier": "Return R001274: review electronics return after 6 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 50162.14 (high), prior_fraud_flags = 1.; text_analysis.implausible = true (raises fraud confidence).; text_analysis.sarcastic = true (raises fraud confidence).; Policy RET-ELEC: returned 6 days after delivery (within the return window).; Policy window and condition evidence are compliant (lowers fraud confidence).; Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.; days_remaining_in_window = 1; high-value/event-adjacent order returned near the end of the return window \u2014 late-return wardrobing risk, routing to human review.; Electronics are replacement-only under RET-ELEC; the stated reason is not a physical defect / DOA / wrong-item, so it is directed to the brand service centre \u2014 routing to human review.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R001274",
+    "verdict": "Escalate",
+    "risk_score": 0.9847953252006882,
+    "fused_fraud_confidence": 0.97,
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The policy clause [RET-ELEC] specifies that eligible returns are for replacement only, whereas the customer is requesting a refund for an empty box."
+    },
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 50162.14 (high), prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.sarcastic = true (raises fraud confidence).",
+      "Policy RET-ELEC: returned 6 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.",
+      "days_remaining_in_window = 1; high-value/event-adjacent order returned near the end of the return window \u2014 late-return wardrobing risk, routing to human review.",
+      "Electronics are replacement-only under RET-ELEC; the stated reason is not a physical defect / DOA / wrong-item, so it is directed to the brand service centre \u2014 routing to human review.",
+      "fused_fraud_confidence = 0.97."
+    ],
+    "escalation_dossier": "Return R001274: review electronics return after 6 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 50162.14 (high), prior_fraud_flags = 1.; text_analysis.implausible = true (raises fraud confidence).; text_analysis.sarcastic = true (raises fraud confidence).; Policy RET-ELEC: returned 6 days after delivery (within the return window).; Policy window and condition evidence are compliant (lowers fraud confidence).; Empty-box/item-missing claim on an order where delivery_scan_confirmed = true; a missing-contents dispute on a scanned delivery can be theft or a warehouse mis-pick, not only fraud, so it is routed to a human rather than auto-decided in either direction.; days_remaining_in_window = 1; high-value/event-adjacent order returned near the end of the return window \u2014 late-return wardrobing risk, routing to human review.; Electronics are replacement-only under RET-ELEC; the stated reason is not a physical defect / DOA / wrong-item, so it is directed to the brand service centre \u2014 routing to human review.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 4249.66,
+  "input_fingerprint": "6b38e0a8aec0c42c991908efad9ecae3f644c4b38bcde92cddbc81547cdec6b9",
+  "source": {
+    "return_id": "R001274",
+    "account_id": "A001274",
+    "order_id": "O001274",
+    "category": "electronics",
+    "sku": "ELEC-253",
+    "order_value": 50162.14,
+    "order_date": "2026-07-24",
+    "account_age_days": 2225,
+    "total_orders": 41,
+    "total_returns": 4,
+    "return_to_order_ratio": 0.098,
+    "prior_fraud_flags": 1,
+    "trust_tier": "high",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 6,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "sarcastic",
+    "reason_situation": "empty_box",
+    "reason_text": "Best empty box I've ever received, truly. Money back please.",
+    "governing_policy_clause_id": "RET-ELEC",
+    "fraud_archetype": "empty_box",
+    "scenario_archetype": "none",
+    "true_nature": "Fraud"
+  }
+}

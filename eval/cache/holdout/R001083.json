@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R001083",
+      "order": {
+        "order_id": "O001083",
+        "sku": "FOOT-968",
+        "category": "footwear",
+        "order_value": 6889.79,
+        "order_date": "2026-07-25",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 6,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A001083",
+        "account_age_days": 763,
+        "total_orders": 55,
+        "total_returns": 34,
+        "return_to_order_ratio": 0.618,
+        "prior_fraud_flags": 0,
+        "trust_tier": "low"
+      },
+      "reason_text": "Wrong thing came, refund.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-LIFE: initial policy check passed; 6/10 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 763,
+      "total_orders": 55,
+      "total_returns": 34,
+      "return_to_order_ratio": 0.618,
+      "prior_fraud_flags": 0,
+      "order_value": 6889.79,
+      "days_since_delivery": 6,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "footwear",
+      "return_window_days": 10
+    },
+    "risk_score": 0.9786705802298835,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The return reason is a standard claim for incorrect item delivery. The request is made within a reasonable timeframe of 6 days post-delivery, and there are no facts provided that contradict the possibility of a shipping error."
+    },
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return is compliant because the footwear was returned within the 10-day window specified in the [RET-LIFE] policy."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.9486705802298835,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): return_to_order_ratio = 0.62 (elevated).",
+      "Policy RET-LIFE: returned 6 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "return_to_order_ratio = 0.618 (> 0.50), but the current claim is otherwise plausible; history alone cannot auto-reject.",
+      "fused_fraud_confidence = 0.95."
+    ],
+    "escalation_dossier": "Return R001083: review footwear return after 6 day(s). Driving signals: notable order/account attributes (context for the risk score): return_to_order_ratio = 0.62 (elevated).; Policy RET-LIFE: returned 6 days after delivery (within the return window).; Policy window and condition evidence are compliant (lowers fraud confidence).; return_to_order_ratio = 0.618 (> 0.50), but the current claim is otherwise plausible; history alone cannot auto-reject.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R001083",
+    "verdict": "Escalate",
+    "risk_score": 0.9786705802298835,
+    "fused_fraud_confidence": 0.9486705802298835,
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return is compliant because the footwear was returned within the 10-day window specified in the [RET-LIFE] policy."
+    },
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): return_to_order_ratio = 0.62 (elevated).",
+      "Policy RET-LIFE: returned 6 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "return_to_order_ratio = 0.618 (> 0.50), but the current claim is otherwise plausible; history alone cannot auto-reject.",
+      "fused_fraud_confidence = 0.95."
+    ],
+    "escalation_dossier": "Return R001083: review footwear return after 6 day(s). Driving signals: notable order/account attributes (context for the risk score): return_to_order_ratio = 0.62 (elevated).; Policy RET-LIFE: returned 6 days after delivery (within the return window).; Policy window and condition evidence are compliant (lowers fraud confidence).; return_to_order_ratio = 0.618 (> 0.50), but the current claim is otherwise plausible; history alone cannot auto-reject.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1363.97,
+  "input_fingerprint": "5cd3951b9b99c220bfb87e0ce9627e2e55b78ed4e62069e2494ae38b15c3eaef",
+  "source": {
+    "return_id": "R001083",
+    "account_id": "A001083",
+    "order_id": "O001083",
+    "category": "footwear",
+    "sku": "FOOT-968",
+    "order_value": 6889.79,
+    "order_date": "2026-07-25",
+    "account_age_days": 763,
+    "total_orders": 55,
+    "total_returns": 34,
+    "return_to_order_ratio": 0.618,
+    "prior_fraud_flags": 0,
+    "trust_tier": "low",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 6,
+    "return_window_days": 10,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "evasive",
+    "reason_situation": "wrong_item",
+    "reason_text": "Wrong thing came, refund.",
+    "governing_policy_clause_id": "RET-LIFE",
+    "fraud_archetype": "serial_returner",
+    "scenario_archetype": "none",
+    "true_nature": "Fraud"
+  }
+}

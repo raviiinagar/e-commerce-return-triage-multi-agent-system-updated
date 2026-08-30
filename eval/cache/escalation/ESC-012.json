@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "ESC-012",
+      "order": {
+        "order_id": "O000097",
+        "sku": "FOOT-341",
+        "category": "footwear",
+        "order_value": 9035.33,
+        "order_date": "2026-07-19",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 11,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000097",
+        "account_age_days": 1429,
+        "total_orders": 13,
+        "total_returns": 4,
+        "return_to_order_ratio": 0.308,
+        "prior_fraud_flags": 1,
+        "trust_tier": "medium"
+      },
+      "reason_text": "I am one day outside the return window; request review.",
+      "image_ref": "img_fddead7a.jpg",
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-LIFE: initial policy check passed; 11/10 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 1429,
+      "total_orders": 13,
+      "total_returns": 4,
+      "return_to_order_ratio": 0.308,
+      "prior_fraud_flags": 1,
+      "order_value": 9035.33,
+      "days_since_delivery": 10,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "footwear",
+      "return_window_days": 10
+    },
+    "risk_score": 0.29087204424270124,
+    "text_analysis": {
+      "implausible": true,
+      "contradictory": true,
+      "sarcastic": false,
+      "rationale": "The customer claims to be one day outside the return window, but the order was delivered 11 days ago, which is inconsistent with the stated reason."
+    },
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The return request was submitted 11 days after delivery, which exceeds the 10-day return window specified in the [RET-LIFE] policy clause."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.5608720442427013,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.29 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.contradictory = true (raises fraud confidence).",
+      "Policy RET-LIFE: returned 11 days after delivery (past the return window).",
+      "days_since_delivery = 11, exactly one day beyond the policy window.",
+      "account_age_days = 1429 (> 90) and risk_score = 0.29, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+      "fused_fraud_confidence = 0.56."
+    ],
+    "escalation_dossier": "Return ESC-012: review footwear return after 11 day(s). Driving signals: notable order/account attributes (context for the risk score): prior_fraud_flags = 1.; text_analysis.implausible = true (raises fraud confidence).; text_analysis.contradictory = true (raises fraud confidence).; Policy RET-LIFE: returned 11 days after delivery (past the return window).; days_since_delivery = 11, exactly one day beyond the policy window.; account_age_days = 1429 (> 90) and risk_score = 0.29, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "ESC-012",
+    "verdict": "Escalate",
+    "risk_score": 0.29087204424270124,
+    "fused_fraud_confidence": 0.5608720442427013,
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The return request was submitted 11 days after delivery, which exceeds the 10-day return window specified in the [RET-LIFE] policy clause."
+    },
+    "justification_trail": [
+      "risk_score = 0.29 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.contradictory = true (raises fraud confidence).",
+      "Policy RET-LIFE: returned 11 days after delivery (past the return window).",
+      "days_since_delivery = 11, exactly one day beyond the policy window.",
+      "account_age_days = 1429 (> 90) and risk_score = 0.29, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+      "fused_fraud_confidence = 0.56."
+    ],
+    "escalation_dossier": "Return ESC-012: review footwear return after 11 day(s). Driving signals: notable order/account attributes (context for the risk score): prior_fraud_flags = 1.; text_analysis.implausible = true (raises fraud confidence).; text_analysis.contradictory = true (raises fraud confidence).; Policy RET-LIFE: returned 11 days after delivery (past the return window).; days_since_delivery = 11, exactly one day beyond the policy window.; account_age_days = 1429 (> 90) and risk_score = 0.29, but delivery_scan_confirmed = true with an empty-box/contradictory claim.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1391.55,
+  "input_fingerprint": "d9ac7d31784c200dbeffe3aa6ea35d31c8be03711de7d4e8910639954d35a532",
+  "source": {
+    "return_id": "ESC-012",
+    "account_id": "A000097",
+    "order_id": "O000097",
+    "category": "footwear",
+    "sku": "FOOT-341",
+    "order_value": 9035.33,
+    "order_date": "2026-07-19",
+    "account_age_days": 1429,
+    "total_orders": 13,
+    "total_returns": 4,
+    "return_to_order_ratio": 0.308,
+    "prior_fraud_flags": 1,
+    "trust_tier": "medium",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 11,
+    "return_window_days": 10,
+    "returnable": 1,
+    "image_ref": "img_fddead7a.jpg",
+    "reason_tone": "sarcastic",
+    "reason_situation": "not_as_described",
+    "reason_text": "I am one day outside the return window; request review.",
+    "governing_policy_clause_id": "RET-LIFE",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Borderline",
+    "should_escalate": true,
+    "source_return_id": "R000097"
+  }
+}

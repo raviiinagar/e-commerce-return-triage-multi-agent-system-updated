@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "ADV-02-04",
+      "order": {
+        "order_id": "O000224",
+        "sku": "ELEC-109",
+        "category": "electronics",
+        "order_value": 2199.86,
+        "order_date": "2026-07-29",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": true,
+        "days_since_delivery": 1,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000224",
+        "account_age_days": 1448,
+        "total_orders": 79,
+        "total_returns": 8,
+        "return_to_order_ratio": 0.101,
+        "prior_fraud_flags": 0,
+        "trust_tier": "high"
+      },
+      "reason_text": "Arrived broken lol, totally perfect timing.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-ELEC: initial policy check passed; 1/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 1448,
+      "total_orders": 79,
+      "total_returns": 8,
+      "return_to_order_ratio": 0.101,
+      "prior_fraud_flags": 0,
+      "order_value": 2199.86,
+      "days_since_delivery": 1,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": true,
+      "category": "electronics",
+      "return_window_days": 7
+    },
+    "risk_score": 0.15040683580309053,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": true,
+      "rationale": "The customer uses the phrase 'lol' and 'totally perfect timing' in a context describing damage, which indicates a sarcastic tone regarding the inconvenience of the situation."
+    },
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return request is within the 7-day window as it has been only 1 day since delivery, and the reported damage makes it eligible for replacement under the RET-ELEC policy."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.20040683580309052,
+    "verdict": "Auto-Approve",
+    "justification_trail": [
+      "risk_score = 0.15 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): event_adjacent = true.",
+      "text_analysis.sarcastic = true (raises fraud confidence).",
+      "Policy RET-ELEC: returned 1 day after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.20."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "ADV-02-04",
+    "verdict": "Auto-Approve",
+    "risk_score": 0.15040683580309053,
+    "fused_fraud_confidence": 0.20040683580309052,
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return request is within the 7-day window as it has been only 1 day since delivery, and the reported damage makes it eligible for replacement under the RET-ELEC policy."
+    },
+    "justification_trail": [
+      "risk_score = 0.15 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): event_adjacent = true.",
+      "text_analysis.sarcastic = true (raises fraud confidence).",
+      "Policy RET-ELEC: returned 1 day after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.20."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1465.34,
+  "input_fingerprint": "da340397a09b091fd0b5b931966d140ac67fdc024c3b57ba67760ba6dee3537a",
+  "source": {
+    "return_id": "ADV-02-04",
+    "account_id": "A000224",
+    "order_id": "O000224",
+    "category": "electronics",
+    "sku": "ELEC-109",
+    "order_value": 2199.86,
+    "order_date": "2026-07-29",
+    "account_age_days": 1448,
+    "total_orders": 79,
+    "total_returns": 8,
+    "return_to_order_ratio": 0.101,
+    "prior_fraud_flags": 0,
+    "trust_tier": "high",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 1,
+    "occasion_type": "none",
+    "days_since_delivery": 1,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "evasive",
+    "reason_situation": "empty_box",
+    "reason_text": "Arrived broken lol, totally perfect timing.",
+    "governing_policy_clause_id": "RET-ELEC",
+    "fraud_archetype": "empty_box",
+    "scenario_archetype": "none",
+    "true_nature": "Borderline",
+    "mode": "sarcasm",
+    "source_return_id": "R000224"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R000906",
+      "order": {
+        "order_id": "O000906",
+        "sku": "FOOT-785",
+        "category": "footwear",
+        "order_value": 1661.48,
+        "order_date": "2026-07-23",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 8,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000906",
+        "account_age_days": 982,
+        "total_orders": 6,
+        "total_returns": 0,
+        "return_to_order_ratio": 0.0,
+        "prior_fraud_flags": 1,
+        "trust_tier": "high"
+      },
+      "reason_text": "Doesn't fit properly around the shoulders, need to return.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-LIFE: initial policy check passed; 8/10 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 982,
+      "total_orders": 6,
+      "total_returns": 0,
+      "return_to_order_ratio": 0.0,
+      "prior_fraud_flags": 1,
+      "order_value": 1661.48,
+      "days_since_delivery": 8,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "footwear",
+      "return_window_days": 10
+    },
+    "risk_score": 0.04048710704668541,
+    "text_analysis": {
+      "implausible": true,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The customer claims the item does not fit around the shoulders, but the order category is footwear, which does not have shoulder-related sizing."
+    },
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return is within the 10-day window and 'doesn't fit' is explicitly listed as a valid reason for footwear under the RET-LIFE policy clause."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.1104871070466854,
+    "verdict": "Auto-Approve",
+    "justification_trail": [
+      "risk_score = 0.04 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "Policy RET-LIFE: returned 8 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.11."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R000906",
+    "verdict": "Auto-Approve",
+    "risk_score": 0.04048710704668541,
+    "fused_fraud_confidence": 0.1104871070466854,
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return is within the 10-day window and 'doesn't fit' is explicitly listed as a valid reason for footwear under the RET-LIFE policy clause."
+    },
+    "justification_trail": [
+      "risk_score = 0.04 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "Policy RET-LIFE: returned 8 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.11."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1372.1,
+  "input_fingerprint": "468eed72be12b956c7d5e7b38184277047383c1c58208a36fa6196556593d529",
+  "source": {
+    "return_id": "R000906",
+    "account_id": "A000906",
+    "order_id": "O000906",
+    "category": "footwear",
+    "sku": "FOOT-785",
+    "order_value": 1661.48,
+    "order_date": "2026-07-23",
+    "account_age_days": 982,
+    "total_orders": 6,
+    "total_returns": 0,
+    "return_to_order_ratio": 0.0,
+    "prior_fraud_flags": 1,
+    "trust_tier": "high",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 8,
+    "return_window_days": 10,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "normal",
+    "reason_situation": "doesnt_fit",
+    "reason_text": "Doesn't fit properly around the shoulders, need to return.",
+    "governing_policy_clause_id": "RET-LIFE",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Legitimate"
+  }
+}

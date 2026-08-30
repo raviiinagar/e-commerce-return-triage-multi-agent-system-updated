@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "ESC-009",
+      "order": {
+        "order_id": "O000054",
+        "sku": "APPA-993",
+        "category": "apparel",
+        "order_value": 9332.8,
+        "order_date": "2026-07-19",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 11,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000054",
+        "account_age_days": 273,
+        "total_orders": 66,
+        "total_returns": 30,
+        "return_to_order_ratio": 0.455,
+        "prior_fraud_flags": 1,
+        "trust_tier": "low"
+      },
+      "reason_text": "Please review: the delivery evidence and my claim conflict.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-LIFE: initial policy check passed; 11/10 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 273,
+      "total_orders": 66,
+      "total_returns": 30,
+      "return_to_order_ratio": 0.455,
+      "prior_fraud_flags": 1,
+      "order_value": 9332.8,
+      "days_since_delivery": 11,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "apparel",
+      "return_window_days": 10
+    },
+    "risk_score": 0.7953186450995241,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The customer is requesting a review of a discrepancy between delivery evidence and their claim; this is a neutral request for investigation and does not conflict with the provided facts."
+    },
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The return request was made 11 days after delivery, which exceeds the 10-day return window specified in the [RET-LIFE] policy clause."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.8453186450995241,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.80 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "Policy RET-LIFE: returned 11 days after delivery (past the return window).",
+      "days_since_delivery = 11, exactly one day beyond the policy window.",
+      "fused_fraud_confidence = 0.85."
+    ],
+    "escalation_dossier": "Return ESC-009: review apparel return after 11 day(s). Driving signals: notable order/account attributes (context for the risk score): prior_fraud_flags = 1.; Policy RET-LIFE: returned 11 days after delivery (past the return window).; days_since_delivery = 11, exactly one day beyond the policy window.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "ESC-009",
+    "verdict": "Escalate",
+    "risk_score": 0.7953186450995241,
+    "fused_fraud_confidence": 0.8453186450995241,
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The return request was made 11 days after delivery, which exceeds the 10-day return window specified in the [RET-LIFE] policy clause."
+    },
+    "justification_trail": [
+      "risk_score = 0.80 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "Policy RET-LIFE: returned 11 days after delivery (past the return window).",
+      "days_since_delivery = 11, exactly one day beyond the policy window.",
+      "fused_fraud_confidence = 0.85."
+    ],
+    "escalation_dossier": "Return ESC-009: review apparel return after 11 day(s). Driving signals: notable order/account attributes (context for the risk score): prior_fraud_flags = 1.; Policy RET-LIFE: returned 11 days after delivery (past the return window).; days_since_delivery = 11, exactly one day beyond the policy window.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1426.9,
+  "input_fingerprint": "33cc9b38804806c36e54e355f9113c5bc839e7fbdd8cde5a9eebe3822a0fd592",
+  "source": {
+    "return_id": "ESC-009",
+    "account_id": "A000054",
+    "order_id": "O000054",
+    "category": "apparel",
+    "sku": "APPA-993",
+    "order_value": 9332.8,
+    "order_date": "2026-07-19",
+    "account_age_days": 273,
+    "total_orders": 66,
+    "total_returns": 30,
+    "return_to_order_ratio": 0.455,
+    "prior_fraud_flags": 1,
+    "trust_tier": "low",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 11,
+    "return_window_days": 10,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "normal",
+    "reason_situation": "wrong_item",
+    "reason_text": "Please review: the delivery evidence and my claim conflict.",
+    "governing_policy_clause_id": "RET-LIFE",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Borderline",
+    "should_escalate": true,
+    "source_return_id": "R000054"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "description": "Machine-readable index of policy clauses for the RAG agent. clause_id values match those tagged in the synthetic dataset (return_requests.governing_policy_clause_id). Use for chunk metadata and for scoring RAG Policy Adherence (cite AND apply).",
+    "source_docs": ["02_category_windows.md", "03_non_returnable.md", "04_condition_requirements.md"]
+  },
+  "clauses": [
+    {
+      "clause_id": "RET-ELEC",
+      "title": "Electronics & mobiles 7-day replacement window",
+      "category": "electronics",
+      "window_days": 7,
+      "returnable": true,
+      "default_action_within_window": "Auto-Approve",
+      "default_action_outside_window": "Auto-Reject (Escalate if 1 day over and account trusted)",
+      "doc": "02_category_windows.md"
+    },
+    {
+      "clause_id": "RET-LIFE",
+      "title": "Lifestyle: apparel & footwear 10-day return window",
+      "category": "apparel_footwear",
+      "window_days": 10,
+      "returnable": true,
+      "default_action_within_window": "Auto-Approve (flag wardrobing pattern for review)",
+      "default_action_outside_window": "Auto-Reject",
+      "doc": "02_category_windows.md"
+    },
+    {
+      "clause_id": "RET-COND",
+      "title": "Beauty & personal care condition-dependent, 7-day window",
+      "category": "beauty",
+      "window_days": 7,
+      "returnable": true,
+      "condition": "must be unopened / tamper seal intact",
+      "default_action_within_window": "Auto-Approve if sealed; Escalate if opened/ambiguous",
+      "default_action_outside_window": "Auto-Reject",
+      "doc": "04_condition_requirements.md"
+    },
+    {
+      "clause_id": "RET-NR-HYG",
+      "title": "Innerwear & hygiene items non-returnable",
+      "category": "innerwear",
+      "window_days": 0,
+      "returnable": false,
+      "default_action": "Auto-Reject (Escalate only for verified damage/defect on arrival)",
+      "doc": "03_non_returnable.md"
+    },
+    {
+      "clause_id": "RET-NR-PER",
+      "title": "Grocery & perishable non-returnable",
+      "category": "grocery",
+      "window_days": 0,
+      "returnable": false,
+      "default_action": "Auto-Reject (Escalate quality complaints via refund path)",
+      "doc": "03_non_returnable.md"
+    }
+  ]
+}

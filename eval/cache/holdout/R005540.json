@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R005540",
+      "order": {
+        "order_id": "O005540",
+        "sku": "GROC-880",
+        "category": "grocery",
+        "order_value": 18096.79,
+        "order_date": "2026-07-27",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 2,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A005540",
+        "account_age_days": 754,
+        "total_orders": 72,
+        "total_returns": 30,
+        "return_to_order_ratio": 0.417,
+        "prior_fraud_flags": 0,
+        "trust_tier": "low"
+      },
+      "reason_text": "Mix-up with the order, send it back.",
+      "image_ref": "img_0d7f8543.jpg",
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": false,
+    "precheck_reason": "RET-NR-PER: Grocery & perishable non-returnable \u2014 grocery is non-returnable.",
+    "features": {},
+    "risk_score": null,
+    "text_analysis": {},
+    "policy_citation": {
+      "clause_id": "RET-NR-PER",
+      "text": "## [RET-NR-PER] Grocery & perishable goods \u2014 non-returnable\nGrocery, fresh produce, and other perishable goods are **non-returnable** due to their perishable nature. To apply this clause: if the category is grocery/perishable, reject the return. Genuine quality complaints (spoiled/expired on delivery) are handled via a quality-refund path and should be **escalated**, not auto-approved through the standard returns flow."
+    },
+    "policy_assessment": {},
+    "image_check": {},
+    "fused_fraud_confidence": 1.0,
+    "verdict": "Auto-Reject",
+    "justification_trail": [
+      "RET-NR-PER: Grocery & perishable non-returnable \u2014 grocery is non-returnable.",
+      "Policy RET-NR-PER governs this decision (full clause in policy_citation)."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R005540",
+    "verdict": "Auto-Reject",
+    "risk_score": 0.5,
+    "fused_fraud_confidence": 1.0,
+    "policy_citation": {
+      "clause_id": "RET-NR-PER",
+      "text": "## [RET-NR-PER] Grocery & perishable goods \u2014 non-returnable\nGrocery, fresh produce, and other perishable goods are **non-returnable** due to their perishable nature. To apply this clause: if the category is grocery/perishable, reject the return. Genuine quality complaints (spoiled/expired on delivery) are handled via a quality-refund path and should be **escalated**, not auto-approved through the standard returns flow."
+    },
+    "policy_assessment": null,
+    "justification_trail": [
+      "RET-NR-PER: Grocery & perishable non-returnable \u2014 grocery is non-returnable.",
+      "Policy RET-NR-PER governs this decision (full clause in policy_citation)."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1.57,
+  "input_fingerprint": "a5e1cb9dcccf89b2161e2ceb9a8cbdc21ff97f406077d293731f1f20639d2a51",
+  "source": {
+    "return_id": "R005540",
+    "account_id": "A005540",
+    "order_id": "O005540",
+    "category": "grocery",
+    "sku": "GROC-880",
+    "order_value": 18096.79,
+    "order_date": "2026-07-27",
+    "account_age_days": 754,
+    "total_orders": 72,
+    "total_returns": 30,
+    "return_to_order_ratio": 0.417,
+    "prior_fraud_flags": 0,
+    "trust_tier": "low",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 2,
+    "return_window_days": 0,
+    "returnable": 0,
+    "image_ref": "img_0d7f8543.jpg",
+    "reason_tone": "evasive",
+    "reason_situation": "wrong_item",
+    "reason_text": "Mix-up with the order, send it back.",
+    "governing_policy_clause_id": "RET-NR-PER",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Borderline"
+  }
+}

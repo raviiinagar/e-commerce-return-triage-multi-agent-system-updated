@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R004735",
+      "order": {
+        "order_id": "O004735",
+        "sku": "FOOT-356",
+        "category": "footwear",
+        "order_value": 25029.79,
+        "order_date": "2026-07-23",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 7,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A004735",
+        "account_age_days": 154,
+        "total_orders": 11,
+        "total_returns": 1,
+        "return_to_order_ratio": 0.091,
+        "prior_fraud_flags": 0,
+        "trust_tier": "medium"
+      },
+      "reason_text": "The fit is too tight, I usually wear this size but this one is off.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-LIFE: initial policy check passed; 7/10 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 154,
+      "total_orders": 11,
+      "total_returns": 1,
+      "return_to_order_ratio": 0.091,
+      "prior_fraud_flags": 0,
+      "order_value": 25029.79,
+      "days_since_delivery": 7,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "footwear",
+      "return_window_days": 10
+    },
+    "risk_score": 0.8275494778997651,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The return reason regarding footwear sizing is a common and plausible customer experience, and the request is made within a reasonable timeframe after delivery."
+    },
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return is within the 10-day window and 'doesn't fit' is a valid reason for return under the RET-LIFE policy clause."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.797549477899765,
+    "verdict": "Auto-Reject",
+    "justification_trail": [
+      "risk_score = 0.83 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 25029.79 (high).",
+      "Policy RET-LIFE: returned 7 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.80."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R004735",
+    "verdict": "Auto-Reject",
+    "risk_score": 0.8275494778997651,
+    "fused_fraud_confidence": 0.797549477899765,
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return is within the 10-day window and 'doesn't fit' is a valid reason for return under the RET-LIFE policy clause."
+    },
+    "justification_trail": [
+      "risk_score = 0.83 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 25029.79 (high).",
+      "Policy RET-LIFE: returned 7 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.80."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1389.25,
+  "input_fingerprint": "d744bc8fe82b7cfbd9921ba79c963b79da10a03203259ede388678b7bbac6776",
+  "source": {
+    "return_id": "R004735",
+    "account_id": "A004735",
+    "order_id": "O004735",
+    "category": "footwear",
+    "sku": "FOOT-356",
+    "order_value": 25029.79,
+    "order_date": "2026-07-23",
+    "account_age_days": 154,
+    "total_orders": 11,
+    "total_returns": 1,
+    "return_to_order_ratio": 0.091,
+    "prior_fraud_flags": 0,
+    "trust_tier": "medium",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 7,
+    "return_window_days": 10,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "normal",
+    "reason_situation": "doesnt_fit",
+    "reason_text": "The fit is too tight, I usually wear this size but this one is off.",
+    "governing_policy_clause_id": "RET-LIFE",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Legitimate"
+  }
+}

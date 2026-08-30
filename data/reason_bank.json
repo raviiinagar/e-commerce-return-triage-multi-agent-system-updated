@@ -1,0 +1,227 @@
+{
+  "_meta": {
+    "description": "Pre-authored return-reason bank for synthetic data generation. Written once by an LLM so the generator needs NO live API. Organized by situation -> tone. Tones: normal, evasive, sarcastic, contradictory.",
+    "situations": [
+      "doesnt_fit",
+      "damaged",
+      "empty_box",
+      "not_as_described",
+      "changed_mind",
+      "defective",
+      "wrong_item",
+      "occasion_wardrobing",
+      "late_return"
+    ]
+  },
+  "doesnt_fit": {
+    "normal": [
+      "The size runs small, it doesn't fit me. Ordered a medium but it feels like a small.",
+      "Doesn't fit properly around the shoulders, need to return.",
+      "The fit is too tight, I usually wear this size but this one is off.",
+      "Too large overall, looks nothing like the fit in the pictures.",
+      "Length is way too short for me, can't wear it.",
+      "The waist is smaller than the size chart said, returning for a refund.",
+      "It fits awkwardly, sleeves are too long and the body too boxy.",
+      "Not the right fit, my usual size but cut very differently."
+    ],
+    "evasive": [
+      "Just didn't work out, size wasn't right I guess.",
+      "It's fine but not for me, sizing thing.",
+      "Fit issues, would rather return it.",
+      "Not quite what I needed, size-wise.",
+      "Eh, didn't fit the way I wanted, sending it back.",
+      "Something about the fit, hard to explain, just returning."
+    ],
+    "sarcastic": [
+      "Wow, 'true to size', sure. Fits like a tent. Returning.",
+      "Yeah totally my size if I were twice as tall lol.",
+      "Great fit... for a mannequin, not me. Back it goes.",
+      "Love how 'medium' apparently means 'circus tent' now.",
+      "Fits perfectly if you ignore that it doesn't fit at all."
+    ],
+    "contradictory": [
+      "It fits great but I want to return it because it doesn't fit.",
+      "The size is perfect, just too small and too big at once, returning.",
+      "Never tried it on but I can tell the fit is wrong.",
+      "Wore it to the wedding and it fit fine, but returning as doesn't fit."
+    ]
+  },
+  "damaged": {
+    "normal": [
+      "Arrived with a crack on the corner, clearly damaged in transit.",
+      "There's a visible scratch across the screen out of the box.",
+      "The packaging was crushed and the item is dented.",
+      "Received it broken, a piece snapped off inside the box.",
+      "Damaged on arrival, the seam is torn on one side.",
+      "The item has a chip on the edge, not usable.",
+      "Screen was shattered when I opened it."
+    ],
+    "evasive": [
+      "Something's off with it, looks damaged, returning.",
+      "Not in great shape when it came, sending back.",
+      "Bit of damage, don't want it anymore.",
+      "Came a little messed up, want a refund.",
+      "Damaged-ish, just return it please."
+    ],
+    "sarcastic": [
+      "Yeah totally the item just 'arrived broken' lol, refund please.",
+      "Amazing, a pre-cracked screen, exactly what I ordered. Not.",
+      "Love unboxing a 'brand new' item in pieces, 10/10.",
+      "Wow shocking, it 'broke' in transit again. Refund.",
+      "Great, 'damaged in shipping' strikes once more, how convenient."
+    ],
+    "contradictory": [
+      "It arrived perfectly fine but it's damaged, returning it.",
+      "No damage at all really, but it's broken so refund me.",
+      "Works flawlessly, however it's completely shattered.",
+      "Used it for a week with no issues, returning as arrived-damaged."
+    ]
+  },
+  "empty_box": {
+    "normal": [
+      "The box arrived but there was no product inside, only packaging.",
+      "Opened the parcel and the item was missing, empty box.",
+      "Package was sealed but empty when I opened it.",
+      "No item inside, just the filler material.",
+      "The box came but the product wasn't in it."
+    ],
+    "evasive": [
+      "Box was kind of empty, nothing really in it, refund.",
+      "Didn't find the item, box situation, want money back.",
+      "Something about an empty package, just refund me.",
+      "The thing wasn't there, don't ask me, empty box."
+    ],
+    "sarcastic": [
+      "Thanks for shipping me a lovely empty box, very premium.",
+      "Wow, paid full price for cardboard and air. Refund.",
+      "Best empty box I've ever received, truly. Money back please.",
+      "Ah yes, the invisible product edition, empty box refund."
+    ],
+    "contradictory": [
+      "The item works great but the box was empty, refund please.",
+      "I've been using it daily, however nothing came in the box.",
+      "It's a lovely product but it never arrived, empty package."
+    ]
+  },
+  "not_as_described": {
+    "normal": [
+      "The color is completely different from the listing photos.",
+      "Material feels cheap and not what was described.",
+      "Item is a different model than what was advertised.",
+      "Description said waterproof, it clearly isn't.",
+      "Not as described, the specs don't match the listing.",
+      "The picture showed leather, this is plastic."
+    ],
+    "evasive": [
+      "Not really what the page said, returning.",
+      "Different from expected, description thing.",
+      "Doesn't match the listing, don't want it.",
+      "Not as shown, just send it back."
+    ],
+    "sarcastic": [
+      "Shocking, the product looks nothing like the photoshopped listing.",
+      "Wow, 'genuine leather', if leather means plastic now.",
+      "Totally 'as described', if you squint and lie to yourself.",
+      "Great, 'waterproof' until it touches water. Refund."
+    ],
+    "contradictory": [
+      "It's exactly as described but nothing like the description, returning.",
+      "Perfect match to the listing, except it's completely different.",
+      "The specs are right but also totally wrong, refund me."
+    ]
+  },
+  "changed_mind": {
+    "normal": [
+      "Changed my mind, no longer need this item.",
+      "Found a better option elsewhere, returning this one.",
+      "Decided against it after thinking it over.",
+      "No longer required, would like to return.",
+      "I ended up not needing this, so I'm returning it."
+    ],
+    "evasive": [
+      "Just don't want it anymore, returning.",
+      "Changed my mind, no big reason.",
+      "Not feeling it, send it back.",
+      "Eh, decided against keeping it."
+    ],
+    "sarcastic": [
+      "Turns out I don't need it, wild concept, refund.",
+      "Yeah changed my mind, groundbreaking, take it back.",
+      "Buyer's remorse hits different, returning it lol."
+    ],
+    "contradictory": [
+      "I love it and use it all the time, but returning because I changed my mind.",
+      "Absolutely need this, however I've changed my mind, refund.",
+      "Best purchase ever, sending it back, changed my mind."
+    ]
+  },
+  "defective": {
+    "normal": [
+      "The device won't power on at all, seems defective.",
+      "Stopped working after one use, clearly faulty.",
+      "Buttons don't respond, defective unit.",
+      "Battery doesn't charge, manufacturing defect.",
+      "It malfunctions constantly, needs to be returned."
+    ],
+    "evasive": [
+      "It's just not working right, returning.",
+      "Something's broken with it, refund.",
+      "Doesn't work properly, send it back.",
+      "Faulty-ish, don't want it."
+    ],
+    "sarcastic": [
+      "Wow, 'brand new' and already dead on arrival, incredible.",
+      "Love a device that works for exactly zero minutes. Refund.",
+      "Amazing quality, broke itself instantly, 10/10 defective."
+    ],
+    "contradictory": [
+      "Works perfectly every day but it's defective, returning.",
+      "Never turned it on but I know it's faulty, refund.",
+      "It runs great, however it's completely broken, send back."
+    ]
+  },
+  "wrong_item": {
+    "normal": [
+      "Received the wrong item, I ordered a different product.",
+      "This isn't what I ordered, wrong SKU shipped.",
+      "Got someone else's order by mistake.",
+      "Wrong color and model sent, need the correct one or a refund."
+    ],
+    "evasive": [
+      "Not what I ordered, returning.",
+      "Wrong thing came, refund.",
+      "Mix-up with the order, send it back."
+    ],
+    "sarcastic": [
+      "Fantastic, ordered A, got Z, flawless logistics. Refund.",
+      "Wow, a surprise item I never ordered, how thoughtful. Not."
+    ],
+    "contradictory": [
+      "It's exactly what I ordered but also the wrong item, returning.",
+      "Correct product, just completely different from my order, refund."
+    ]
+  },
+  "occasion_wardrobing": {
+    "normal": [
+      "Didn't need it after the function, so I would like to return it.",
+      "This outfit didn't work out for me, returning it.",
+      "Bought this for Diwali but changed my mind after the celebration.",
+      "It's not quite what I expected, I'd like to return it."
+    ],
+    "evasive": [
+      "The function is over now, so I do not need it anymore.",
+      "Bought it for the event but plans changed, returning."
+    ]
+  },
+  "late_return": {
+    "normal": [
+      "I would like to return this before the return period ends; it did not work out.",
+      "Returning near the end of the window because I decided not to keep it.",
+      "The item is no longer needed, so I am sending it back within the allowed period."
+    ],
+    "evasive": [
+      "Just returning it before the deadline.",
+      "Did not work out, please process the return before the window closes."
+    ]
+  }
+}

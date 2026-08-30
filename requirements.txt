@@ -1,0 +1,18 @@
+# Lower bounds only (>=) so pip is free to resolve Python 3.14-compatible
+# wheels. If you want fully reproducible builds later, pip freeze into a lock file.
+chromadb>=0.6.3
+fastapi>=0.115.8
+google-genai>=1.5.0
+langgraph>=0.2.74
+pandas>=2.2.3
+pydantic>=2.10.6
+python-dotenv>=1.0.1
+pytest>=8.3.4
+scikit-learn>=1.6.1
+sentence-transformers>=3.4.1
+streamlit>=1.42.0
+# Streamlit's gzip middleware currently calls the Starlette 1.3.1 responder
+# signature. Pin it so Cloud Build cannot resolve a newer incompatible release.
+starlette==1.3.1
+uvicorn[standard]>=0.34.0
+xgboost>=2.1.4

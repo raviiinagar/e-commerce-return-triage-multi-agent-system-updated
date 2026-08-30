@@ -1,0 +1,140 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R005048",
+      "order": {
+        "order_id": "O005048",
+        "sku": "BEAU-162",
+        "category": "beauty",
+        "order_value": 38967.91,
+        "order_date": "2026-07-23",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 6,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A005048",
+        "account_age_days": 2318,
+        "total_orders": 145,
+        "total_returns": 4,
+        "return_to_order_ratio": 0.028,
+        "prior_fraud_flags": 0,
+        "trust_tier": "high"
+      },
+      "reason_text": "Wow, paid full price for cardboard and air. Refund.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-COND: initial policy check passed; 6/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 2318,
+      "total_orders": 145,
+      "total_returns": 4,
+      "return_to_order_ratio": 0.028,
+      "prior_fraud_flags": 0,
+      "order_value": 38967.91,
+      "days_since_delivery": 6,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "beauty",
+      "return_window_days": 7
+    },
+    "risk_score": 0.9859496789730686,
+    "text_analysis": {
+      "implausible": true,
+      "contradictory": false,
+      "sarcastic": true,
+      "rationale": "The customer claims the high-value beauty order consists only of 'cardboard and air,' which is highly unlikely for a purchase of this value. The tone is clearly sarcastic and evasive regarding the actual contents of the package."
+    },
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "While the return is within the 7-day window, the status of the tamper seal is not specified, and the policy requires escalation for ambiguous beauty returns where opened versus sealed status cannot be confirmed."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 1.0,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.99 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 38967.91 (high).",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.sarcastic = true (raises fraud confidence).",
+      "Policy RET-COND: returned 6 days after delivery (within the return window).",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "days_remaining_in_window = 1; high-value/event-adjacent order returned near the end of the return window \u2014 late-return wardrobing risk, routing to human review.",
+      "fused_fraud_confidence = 1.00."
+    ],
+    "escalation_dossier": "Return R005048: review beauty return after 6 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 38967.91 (high).; text_analysis.implausible = true (raises fraud confidence).; text_analysis.sarcastic = true (raises fraud confidence).; Policy RET-COND: returned 6 days after delivery (within the return window).; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.; days_remaining_in_window = 1; high-value/event-adjacent order returned near the end of the return window \u2014 late-return wardrobing risk, routing to human review.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R005048",
+    "verdict": "Escalate",
+    "risk_score": 0.9859496789730686,
+    "fused_fraud_confidence": 1.0,
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "While the return is within the 7-day window, the status of the tamper seal is not specified, and the policy requires escalation for ambiguous beauty returns where opened versus sealed status cannot be confirmed."
+    },
+    "justification_trail": [
+      "risk_score = 0.99 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 38967.91 (high).",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.sarcastic = true (raises fraud confidence).",
+      "Policy RET-COND: returned 6 days after delivery (within the return window).",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "days_remaining_in_window = 1; high-value/event-adjacent order returned near the end of the return window \u2014 late-return wardrobing risk, routing to human review.",
+      "fused_fraud_confidence = 1.00."
+    ],
+    "escalation_dossier": "Return R005048: review beauty return after 6 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 38967.91 (high).; text_analysis.implausible = true (raises fraud confidence).; text_analysis.sarcastic = true (raises fraud confidence).; Policy RET-COND: returned 6 days after delivery (within the return window).; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.; days_remaining_in_window = 1; high-value/event-adjacent order returned near the end of the return window \u2014 late-return wardrobing risk, routing to human review.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1557.42,
+  "input_fingerprint": "9d9577c42cf3cd9e72ffaadedc80476aabcf489d6bb5971b0de50bc6151efe8a",
+  "source": {
+    "return_id": "R005048",
+    "account_id": "A005048",
+    "order_id": "O005048",
+    "category": "beauty",
+    "sku": "BEAU-162",
+    "order_value": 38967.91,
+    "order_date": "2026-07-23",
+    "account_age_days": 2318,
+    "total_orders": 145,
+    "total_returns": 4,
+    "return_to_order_ratio": 0.028,
+    "prior_fraud_flags": 0,
+    "trust_tier": "high",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 6,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "sarcastic",
+    "reason_situation": "empty_box",
+    "reason_text": "Wow, paid full price for cardboard and air. Refund.",
+    "governing_policy_clause_id": "RET-COND",
+    "fraud_archetype": "empty_box",
+    "scenario_archetype": "none",
+    "true_nature": "Fraud"
+  }
+}

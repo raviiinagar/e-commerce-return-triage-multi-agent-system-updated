@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R005650",
+      "order": {
+        "order_id": "O005650",
+        "sku": "APPA-944",
+        "category": "apparel",
+        "order_value": 709.16,
+        "order_date": "2026-07-23",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 7,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A005650",
+        "account_age_days": 1201,
+        "total_orders": 20,
+        "total_returns": 8,
+        "return_to_order_ratio": 0.4,
+        "prior_fraud_flags": 1,
+        "trust_tier": "low"
+      },
+      "reason_text": "I love it and use it all the time, but returning because I changed my mind.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-LIFE: initial policy check passed; 7/10 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 1201,
+      "total_orders": 20,
+      "total_returns": 8,
+      "return_to_order_ratio": 0.4,
+      "prior_fraud_flags": 1,
+      "order_value": 709.16,
+      "days_since_delivery": 7,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "apparel",
+      "return_window_days": 10
+    },
+    "risk_score": 0.9784421975225589,
+    "text_analysis": {
+      "implausible": true,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The customer claims to use the item 'all the time' despite it being delivered only seven days ago, which is an unlikely frequency for an apparel item."
+    },
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The policy requires items to be unworn, but the customer explicitly stated they have used the apparel all the time."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.97,
+    "verdict": "Auto-Reject",
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "Policy RET-LIFE: returned 7 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.97."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R005650",
+    "verdict": "Auto-Reject",
+    "risk_score": 0.9784421975225589,
+    "fused_fraud_confidence": 0.97,
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The policy requires items to be unworn, but the customer explicitly stated they have used the apparel all the time."
+    },
+    "justification_trail": [
+      "risk_score = 0.98 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): prior_fraud_flags = 1.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "Policy RET-LIFE: returned 7 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.97."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1480.57,
+  "input_fingerprint": "e6284c7d475917395f5c66eb3982f3099af8ec0415e4b8ca2a9567f07ea42702",
+  "source": {
+    "return_id": "R005650",
+    "account_id": "A005650",
+    "order_id": "O005650",
+    "category": "apparel",
+    "sku": "APPA-944",
+    "order_value": 709.16,
+    "order_date": "2026-07-23",
+    "account_age_days": 1201,
+    "total_orders": 20,
+    "total_returns": 8,
+    "return_to_order_ratio": 0.4,
+    "prior_fraud_flags": 1,
+    "trust_tier": "low",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 7,
+    "return_window_days": 10,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "contradictory",
+    "reason_situation": "changed_mind",
+    "reason_text": "I love it and use it all the time, but returning because I changed my mind.",
+    "governing_policy_clause_id": "RET-LIFE",
+    "fraud_archetype": "serial_returner",
+    "scenario_archetype": "none",
+    "true_nature": "Fraud"
+  }
+}

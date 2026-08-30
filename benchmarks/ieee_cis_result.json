@@ -1,0 +1,9 @@
+{
+  "dataset": "IEEE-CIS Fraud Detection (train_transaction)",
+  "rows": 590540,
+  "features": 389,
+  "fraud_rate": 0.035,
+  "validation_roc_auc": 0.9564,
+  "validation_pr_auc": 0.735,
+  "wall_time_seconds": 80.1
+}

@@ -1,0 +1,33 @@
+# Exclude local secrets, development dependencies, and presentation artifacts
+# from Cloud Run source uploads. Runtime data, models, Chroma, and eval/cache
+# are intentionally NOT excluded.
+.gcloudignore
+.git
+.gitignore
+.env
+.env.*
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+outputs/*
+*.docx
+*.pptx
+*.pdf
+fa-*.jpg
+pr-*.jpg
+CODEX_PROMPT_*.md
+SLIDES_OUTLINE.md
+SCENARIO_PLAN.md
+PLAN.md
+PERFORMANCE_REPORT.md
+FAILURE_ANALYSIS.md

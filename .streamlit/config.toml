@@ -1,0 +1,8 @@
+[server]
+# Disable the module file-watcher. sentence-transformers pulls in transformers'
+# optional image models (which need torchvision, not installed), and the watcher
+# spams import tracebacks trying to inspect them. We restart manually anyway.
+fileWatcherType = "none"
+
+[runner]
+magicEnabled = false

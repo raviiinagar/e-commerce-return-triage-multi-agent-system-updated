@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "ADV-04-06",
+      "order": {
+        "order_id": "O000556",
+        "sku": "FOOT-458",
+        "category": "footwear",
+        "order_value": 18971.31,
+        "order_date": "2026-07-20",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": true,
+        "days_since_delivery": 9,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000556",
+        "account_age_days": 1204,
+        "total_orders": 33,
+        "total_returns": 8,
+        "return_to_order_ratio": 0.242,
+        "prior_fraud_flags": 0,
+        "trust_tier": "medium"
+      },
+      "reason_text": "Attached photo is ambiguous; please inspect for concealed damage.",
+      "image_ref": "img_25474c5b.jpg",
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-LIFE: initial policy check passed; 9/10 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 1204,
+      "total_orders": 33,
+      "total_returns": 8,
+      "return_to_order_ratio": 0.242,
+      "prior_fraud_flags": 0,
+      "order_value": 18971.31,
+      "days_since_delivery": 9,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": true,
+      "category": "footwear",
+      "return_window_days": 10
+    },
+    "risk_score": 0.03477522831268116,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The customer is requesting a physical inspection due to ambiguous photographic evidence for a high-value footwear item. This is a reasonable request given the high cost of the product and the potential for concealed damage."
+    },
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return is within the 10-day window specified by the RET-LIFE policy, and the item category of footwear is eligible for return."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.004775228312681158,
+    "verdict": "Auto-Approve",
+    "justification_trail": [
+      "risk_score = 0.03 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 18971.31 (high), event_adjacent = true.",
+      "Policy RET-LIFE: returned 9 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.00."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "ADV-04-06",
+    "verdict": "Auto-Approve",
+    "risk_score": 0.03477522831268116,
+    "fused_fraud_confidence": 0.004775228312681158,
+    "policy_citation": {
+      "clause_id": "RET-LIFE",
+      "text": "## [RET-LIFE] Lifestyle: Apparel & Footwear \u2014 10-day return window\nApparel, footwear and lifestyle items (watches, sarees, dresses, ethnic wear, bags, winterwear, etc.) are returnable within **10 days of delivery** for **refund, replacement or exchange**, provided tags are attached and the item is unworn and unwashed. To apply this clause: if `days_since_delivery <= 10`, the return is within window. \"Doesn't fit\" and \"not as described\" are valid reasons within window. Note that high-value apparel purchased immediately before an event and returned shortly after (wardrobing pattern) should be flagged for review even when technically within window."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return is within the 10-day window specified by the RET-LIFE policy, and the item category of footwear is eligible for return."
+    },
+    "justification_trail": [
+      "risk_score = 0.03 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 18971.31 (high), event_adjacent = true.",
+      "Policy RET-LIFE: returned 9 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.00."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1463.12,
+  "input_fingerprint": "b83dbfc3f79c6f6ec702f1ce4b6dff8457a81ca0496535a7555719e66c8d23e0",
+  "source": {
+    "return_id": "ADV-04-06",
+    "account_id": "A000556",
+    "order_id": "O000556",
+    "category": "footwear",
+    "sku": "FOOT-458",
+    "order_value": 18971.31,
+    "order_date": "2026-07-20",
+    "account_age_days": 1204,
+    "total_orders": 33,
+    "total_returns": 8,
+    "return_to_order_ratio": 0.242,
+    "prior_fraud_flags": 0,
+    "trust_tier": "medium",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 1,
+    "occasion_type": "none",
+    "days_since_delivery": 9,
+    "return_window_days": 10,
+    "returnable": 1,
+    "image_ref": "img_25474c5b.jpg",
+    "reason_tone": "evasive",
+    "reason_situation": "doesnt_fit",
+    "reason_text": "Attached photo is ambiguous; please inspect for concealed damage.",
+    "governing_policy_clause_id": "RET-LIFE",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Borderline",
+    "mode": "deceptive_image",
+    "source_return_id": "R000556"
+  }
+}

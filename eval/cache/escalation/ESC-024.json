@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "ESC-024",
+      "order": {
+        "order_id": "O000134",
+        "sku": "BEAU-879",
+        "category": "beauty",
+        "order_value": 9743.89,
+        "order_date": "2026-07-26",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 8,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000134",
+        "account_age_days": 616,
+        "total_orders": 32,
+        "total_returns": 12,
+        "return_to_order_ratio": 0.375,
+        "prior_fraud_flags": 0,
+        "trust_tier": "medium"
+      },
+      "reason_text": "I am one day outside the return window; request review.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-COND: initial policy check passed; 8/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 616,
+      "total_orders": 32,
+      "total_returns": 12,
+      "return_to_order_ratio": 0.375,
+      "prior_fraud_flags": 0,
+      "order_value": 9743.89,
+      "days_since_delivery": 3,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "beauty",
+      "return_window_days": 7
+    },
+    "risk_score": 0.4016830053189208,
+    "text_analysis": {
+      "implausible": true,
+      "contradictory": true,
+      "sarcastic": false,
+      "rationale": "The customer claims to be one day outside the return window, but the order was delivered 8 days ago. Standard return windows for beauty products typically exceed 7 days, and the claim of being 'one day outside' is mathematically inconsistent with the delivery timeline provided."
+    },
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The return request was submitted 8 days after delivery, which exceeds the 7-day window specified in the RET-COND policy clause."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.6716830053189209,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.40 (primary fraud signal).",
+      "behavioral profile is benign: account_age_days = 616, return_to_order_ratio = 0.38.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.contradictory = true (raises fraud confidence).",
+      "Policy RET-COND: returned 8 days after delivery (past the return window).",
+      "days_since_delivery = 8, exactly one day beyond the policy window.",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "fused_fraud_confidence = 0.67."
+    ],
+    "escalation_dossier": "Return ESC-024: review beauty return after 8 day(s). Driving signals: behavioral profile is benign: account_age_days = 616, return_to_order_ratio = 0.38.; text_analysis.implausible = true (raises fraud confidence).; text_analysis.contradictory = true (raises fraud confidence).; Policy RET-COND: returned 8 days after delivery (past the return window).; days_since_delivery = 8, exactly one day beyond the policy window.; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "ESC-024",
+    "verdict": "Escalate",
+    "risk_score": 0.4016830053189208,
+    "fused_fraud_confidence": 0.6716830053189209,
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "The return request was submitted 8 days after delivery, which exceeds the 7-day window specified in the RET-COND policy clause."
+    },
+    "justification_trail": [
+      "risk_score = 0.40 (primary fraud signal).",
+      "behavioral profile is benign: account_age_days = 616, return_to_order_ratio = 0.38.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "text_analysis.contradictory = true (raises fraud confidence).",
+      "Policy RET-COND: returned 8 days after delivery (past the return window).",
+      "days_since_delivery = 8, exactly one day beyond the policy window.",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "fused_fraud_confidence = 0.67."
+    ],
+    "escalation_dossier": "Return ESC-024: review beauty return after 8 day(s). Driving signals: behavioral profile is benign: account_age_days = 616, return_to_order_ratio = 0.38.; text_analysis.implausible = true (raises fraud confidence).; text_analysis.contradictory = true (raises fraud confidence).; Policy RET-COND: returned 8 days after delivery (past the return window).; days_since_delivery = 8, exactly one day beyond the policy window.; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1450.95,
+  "input_fingerprint": "d6d71f89586e719a9f6719305fe10d8a81f17183420047f8b05f371738a3c808",
+  "source": {
+    "return_id": "ESC-024",
+    "account_id": "A000134",
+    "order_id": "O000134",
+    "category": "beauty",
+    "sku": "BEAU-879",
+    "order_value": 9743.89,
+    "order_date": "2026-07-26",
+    "account_age_days": 616,
+    "total_orders": 32,
+    "total_returns": 12,
+    "return_to_order_ratio": 0.375,
+    "prior_fraud_flags": 0,
+    "trust_tier": "medium",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 8,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "normal",
+    "reason_situation": "changed_mind",
+    "reason_text": "I am one day outside the return window; request review.",
+    "governing_policy_clause_id": "RET-COND",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Borderline",
+    "should_escalate": true,
+    "source_return_id": "R000134"
+  }
+}

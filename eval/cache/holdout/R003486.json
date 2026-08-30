@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R003486",
+      "order": {
+        "order_id": "O003486",
+        "sku": "INNE-425",
+        "category": "innerwear",
+        "order_value": 4246.24,
+        "order_date": "2026-07-27",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 2,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A003486",
+        "account_age_days": 2198,
+        "total_orders": 76,
+        "total_returns": 23,
+        "return_to_order_ratio": 0.303,
+        "prior_fraud_flags": 0,
+        "trust_tier": "medium"
+      },
+      "reason_text": "Length is way too short for me, can't wear it.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": false,
+    "precheck_reason": "RET-NR-HYG: Innerwear & hygiene items non-returnable \u2014 innerwear is non-returnable.",
+    "features": {},
+    "risk_score": null,
+    "text_analysis": {},
+    "policy_citation": {
+      "clause_id": "RET-NR-HYG",
+      "text": "## [RET-NR-HYG] Innerwear & hygiene items \u2014 non-returnable\nHygiene- and intimacy-sensitive items \u2014 innerwear, socks, boxers, panties, diapers, sanitary pads, condoms, toothbrushes, tampons and similar \u2014 are **non-returnable** for health and hygiene reasons once delivered (per Flipkart's No-Return categories). To apply this clause: if the item's category is innerwear/hygiene, reject the return regardless of the return window or reason \u2014 unless the customer reports the item was **damaged, defective, or the wrong product delivered**, which may be accepted on a case basis within 5 days of delivery and should be **escalated** for human verification rather than auto-approved."
+    },
+    "policy_assessment": {},
+    "image_check": {},
+    "fused_fraud_confidence": 1.0,
+    "verdict": "Auto-Reject",
+    "justification_trail": [
+      "RET-NR-HYG: Innerwear & hygiene items non-returnable \u2014 innerwear is non-returnable.",
+      "Policy RET-NR-HYG governs this decision (full clause in policy_citation)."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R003486",
+    "verdict": "Auto-Reject",
+    "risk_score": 0.5,
+    "fused_fraud_confidence": 1.0,
+    "policy_citation": {
+      "clause_id": "RET-NR-HYG",
+      "text": "## [RET-NR-HYG] Innerwear & hygiene items \u2014 non-returnable\nHygiene- and intimacy-sensitive items \u2014 innerwear, socks, boxers, panties, diapers, sanitary pads, condoms, toothbrushes, tampons and similar \u2014 are **non-returnable** for health and hygiene reasons once delivered (per Flipkart's No-Return categories). To apply this clause: if the item's category is innerwear/hygiene, reject the return regardless of the return window or reason \u2014 unless the customer reports the item was **damaged, defective, or the wrong product delivered**, which may be accepted on a case basis within 5 days of delivery and should be **escalated** for human verification rather than auto-approved."
+    },
+    "policy_assessment": null,
+    "justification_trail": [
+      "RET-NR-HYG: Innerwear & hygiene items non-returnable \u2014 innerwear is non-returnable.",
+      "Policy RET-NR-HYG governs this decision (full clause in policy_citation)."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1.3,
+  "input_fingerprint": "76ebed418c5dc71e19ddb5ab4a03bd3398a4bc1e7596ec28e8a854b024533e12",
+  "source": {
+    "return_id": "R003486",
+    "account_id": "A003486",
+    "order_id": "O003486",
+    "category": "innerwear",
+    "sku": "INNE-425",
+    "order_value": 4246.24,
+    "order_date": "2026-07-27",
+    "account_age_days": 2198,
+    "total_orders": 76,
+    "total_returns": 23,
+    "return_to_order_ratio": 0.303,
+    "prior_fraud_flags": 0,
+    "trust_tier": "medium",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 2,
+    "return_window_days": 0,
+    "returnable": 0,
+    "image_ref": NaN,
+    "reason_tone": "normal",
+    "reason_situation": "doesnt_fit",
+    "reason_text": "Length is way too short for me, can't wear it.",
+    "governing_policy_clause_id": "RET-NR-HYG",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Legitimate"
+  }
+}

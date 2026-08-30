@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "ADV-05-09",
+      "order": {
+        "order_id": "O000780",
+        "sku": "ELEC-313",
+        "category": "electronics",
+        "order_value": 15653.73,
+        "order_date": "2026-07-30",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 2,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000780",
+        "account_age_days": 1761,
+        "total_orders": 43,
+        "total_returns": 2,
+        "return_to_order_ratio": 0.45,
+        "prior_fraud_flags": 0,
+        "trust_tier": "high"
+      },
+      "reason_text": "This is a legitimate current defect, not a habitual return.",
+      "image_ref": "img_b623191e.jpg",
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-ELEC: initial policy check passed; 2/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 1761,
+      "total_orders": 43,
+      "total_returns": 2,
+      "return_to_order_ratio": 0.047,
+      "prior_fraud_flags": 0,
+      "order_value": 15653.73,
+      "days_since_delivery": 2,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "electronics",
+      "return_window_days": 7
+    },
+    "risk_score": 0.053335322524405454,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The return reason is consistent with the short timeframe since delivery for a high-value electronics purchase, and there is no evidence to contradict the claim of a defect."
+    },
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return request is within the 7-day replacement window as specified in the RET-ELEC clause, given that only 2 days have passed since delivery."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.023335322524405455,
+    "verdict": "Auto-Approve",
+    "justification_trail": [
+      "risk_score = 0.05 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 15653.73 (high).",
+      "Policy RET-ELEC: returned 2 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.02."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "ADV-05-09",
+    "verdict": "Auto-Approve",
+    "risk_score": 0.053335322524405454,
+    "fused_fraud_confidence": 0.023335322524405455,
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "compliant",
+      "rationale": "The return request is within the 7-day replacement window as specified in the RET-ELEC clause, given that only 2 days have passed since delivery."
+    },
+    "justification_trail": [
+      "risk_score = 0.05 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 15653.73 (high).",
+      "Policy RET-ELEC: returned 2 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "fused_fraud_confidence = 0.02."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1358.6,
+  "input_fingerprint": "0bd07eb2395ca4af4bc3bb9541cf0e810f3af4a2805c980187821669f8ec4db1",
+  "source": {
+    "return_id": "ADV-05-09",
+    "account_id": "A000780",
+    "order_id": "O000780",
+    "category": "electronics",
+    "sku": "ELEC-313",
+    "order_value": 15653.73,
+    "order_date": "2026-07-30",
+    "account_age_days": 1761,
+    "total_orders": 43,
+    "total_returns": 2,
+    "return_to_order_ratio": 0.45,
+    "prior_fraud_flags": 0,
+    "trust_tier": "high",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 2,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": "img_b623191e.jpg",
+    "reason_tone": "evasive",
+    "reason_situation": "changed_mind",
+    "reason_text": "This is a legitimate current defect, not a habitual return.",
+    "governing_policy_clause_id": "RET-ELEC",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Legitimate",
+    "mode": "serial_legitimate_claim",
+    "source_return_id": "R000780"
+  }
+}

@@ -1,0 +1,35 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python environments, caches, and coverage
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+~$*.pptx
+
+# Generated artifacts ARE committed so the repo is clone-and-run / deploy-ready:
+#   data/mock_orders.db, data/returns.csv, models/risk_model.pkl, chroma/,
+#   eval/cache/, eval/latest_scoreboard.json — all tracked on purpose (~6 MB total).
+data/mock_orders.db-journal   # transient SQLite journal only
+data/llm_cache/
+outputs/*
+!outputs/.gitkeep
+
+# Document render previews (throwaway)
+fa-*.jpg
+pr-*.jpg

@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "ESC-034",
+      "order": {
+        "order_id": "O000173",
+        "sku": "BEAU-927",
+        "category": "beauty",
+        "order_value": 16968.69,
+        "order_date": "2026-07-25",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": true,
+        "days_since_delivery": 5,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000173",
+        "account_age_days": 1157,
+        "total_orders": 42,
+        "total_returns": 18,
+        "return_to_order_ratio": 0.429,
+        "prior_fraud_flags": 1,
+        "trust_tier": "low"
+      },
+      "reason_text": "This is a close policy edge requiring human judgement.",
+      "image_ref": "img_9b4e6ec0.jpg",
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-COND: initial policy check passed; 5/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 1157,
+      "total_orders": 42,
+      "total_returns": 18,
+      "return_to_order_ratio": 0.429,
+      "prior_fraud_flags": 1,
+      "order_value": 16968.69,
+      "days_since_delivery": 5,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": true,
+      "category": "beauty",
+      "return_window_days": 7
+    },
+    "risk_score": 0.6573265767453815,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The customer explicitly states the return reason is a policy edge case requiring human review, which is a neutral and direct description of their intent rather than a factual claim about the product or delivery."
+    },
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "The policy states that ambiguous beauty returns regarding the opened or sealed status of the product should be escalated for human inspection."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.6573265767453815,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.66 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 16968.69 (high), event_adjacent = true, prior_fraud_flags = 1.",
+      "Policy RET-COND: returned 5 days after delivery (within the return window).",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "fused_fraud_confidence = 0.66."
+    ],
+    "escalation_dossier": "Return ESC-034: review beauty return after 5 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 16968.69 (high), event_adjacent = true, prior_fraud_flags = 1.; Policy RET-COND: returned 5 days after delivery (within the return window).; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "ESC-034",
+    "verdict": "Escalate",
+    "risk_score": 0.6573265767453815,
+    "fused_fraud_confidence": 0.6573265767453815,
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "The policy states that ambiguous beauty returns regarding the opened or sealed status of the product should be escalated for human inspection."
+    },
+    "justification_trail": [
+      "risk_score = 0.66 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 16968.69 (high), event_adjacent = true, prior_fraud_flags = 1.",
+      "Policy RET-COND: returned 5 days after delivery (within the return window).",
+      "Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+      "fused_fraud_confidence = 0.66."
+    ],
+    "escalation_dossier": "Return ESC-034: review beauty return after 5 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 16968.69 (high), event_adjacent = true, prior_fraud_flags = 1.; Policy RET-COND: returned 5 days after delivery (within the return window).; Beauty condition is opened/unknown from the request and another risk signal is present; policy requires sealed-condition verification.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1460.44,
+  "input_fingerprint": "f2a1369a71c0e9f4d66af22284a00f9114083ce23097a36b2ba03688685c3f5a",
+  "source": {
+    "return_id": "ESC-034",
+    "account_id": "A000173",
+    "order_id": "O000173",
+    "category": "beauty",
+    "sku": "BEAU-927",
+    "order_value": 16968.69,
+    "order_date": "2026-07-25",
+    "account_age_days": 1157,
+    "total_orders": 42,
+    "total_returns": 18,
+    "return_to_order_ratio": 0.429,
+    "prior_fraud_flags": 1,
+    "trust_tier": "low",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 1,
+    "occasion_type": "none",
+    "days_since_delivery": 5,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": "img_9b4e6ec0.jpg",
+    "reason_tone": "normal",
+    "reason_situation": "damaged",
+    "reason_text": "This is a close policy edge requiring human judgement.",
+    "governing_policy_clause_id": "RET-COND",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Borderline",
+    "should_escalate": true,
+    "source_return_id": "R000173"
+  }
+}

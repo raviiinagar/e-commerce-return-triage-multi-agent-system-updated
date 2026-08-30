@@ -1,0 +1,132 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R005236",
+      "order": {
+        "order_id": "O005236",
+        "sku": "BEAU-435",
+        "category": "beauty",
+        "order_value": 20852.32,
+        "order_date": "2026-07-24",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": false,
+        "days_since_delivery": 5,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A005236",
+        "account_age_days": 859,
+        "total_orders": 27,
+        "total_returns": 2,
+        "return_to_order_ratio": 0.074,
+        "prior_fraud_flags": 0,
+        "trust_tier": "high"
+      },
+      "reason_text": "Damaged on arrival, the seam is torn on one side.",
+      "image_ref": "img_94f4b14f.jpg",
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-COND: initial policy check passed; 5/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 859,
+      "total_orders": 27,
+      "total_returns": 2,
+      "return_to_order_ratio": 0.074,
+      "prior_fraud_flags": 0,
+      "order_value": 20852.32,
+      "days_since_delivery": 5,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": false,
+      "category": "beauty",
+      "return_window_days": 7
+    },
+    "risk_score": 0.10211983749926974,
+    "text_analysis": {
+      "implausible": false,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The claim of a torn seam on a beauty product is physically possible and reported within a reasonable timeframe after delivery."
+    },
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "The policy requires escalation for defect or damage claims, and the customer's report of a torn seam necessitates human inspection to verify the damage."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.10211983749926974,
+    "verdict": "Auto-Approve",
+    "justification_trail": [
+      "risk_score = 0.10 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 20852.32 (high).",
+      "Policy RET-COND: returned 5 days after delivery (within the return window).",
+      "fused_fraud_confidence = 0.10."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R005236",
+    "verdict": "Auto-Approve",
+    "risk_score": 0.10211983749926974,
+    "fused_fraud_confidence": 0.10211983749926974,
+    "policy_citation": {
+      "clause_id": "RET-COND",
+      "text": "## [RET-COND] Beauty & personal care \u2014 condition-dependent, 7-day window\nBeauty and personal-care products are returnable within **7 days of delivery** ONLY if returned **unopened and with the tamper seal intact**. To apply this clause: if `days_since_delivery <= 7` AND the product is sealed/unused, the return is eligible. If the product has been opened or used, it is **not returnable** on hygiene grounds \u2014 reject, unless a defect/damage claim applies, in which case escalate. Because \"opened vs. sealed\" often cannot be confirmed from the request alone, ambiguous beauty returns should be **escalated** for human inspection."
+    },
+    "policy_assessment": {
+      "status": "unclear",
+      "rationale": "The policy requires escalation for defect or damage claims, and the customer's report of a torn seam necessitates human inspection to verify the damage."
+    },
+    "justification_trail": [
+      "risk_score = 0.10 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 20852.32 (high).",
+      "Policy RET-COND: returned 5 days after delivery (within the return window).",
+      "fused_fraud_confidence = 0.10."
+    ],
+    "escalation_dossier": null,
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1389.63,
+  "input_fingerprint": "81c8d785633c341ee54492a663bf65338305bb12c311a2bbbe60370588029cfa",
+  "source": {
+    "return_id": "R005236",
+    "account_id": "A005236",
+    "order_id": "O005236",
+    "category": "beauty",
+    "sku": "BEAU-435",
+    "order_value": 20852.32,
+    "order_date": "2026-07-24",
+    "account_age_days": 859,
+    "total_orders": 27,
+    "total_returns": 2,
+    "return_to_order_ratio": 0.074,
+    "prior_fraud_flags": 0,
+    "trust_tier": "high",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 0,
+    "occasion_type": "none",
+    "days_since_delivery": 5,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": "img_94f4b14f.jpg",
+    "reason_tone": "normal",
+    "reason_situation": "damaged",
+    "reason_text": "Damaged on arrival, the seam is torn on one side.",
+    "governing_policy_clause_id": "RET-COND",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Legitimate"
+  }
+}

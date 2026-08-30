@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "state": {
+    "request": {
+      "return_id": "R000455",
+      "order": {
+        "order_id": "O000455",
+        "sku": "ELEC-817",
+        "category": "electronics",
+        "order_value": 22401.25,
+        "order_date": "2026-07-24",
+        "delivery_scan_confirmed": true,
+        "event_adjacent": true,
+        "days_since_delivery": 6,
+        "expected_item_description": null,
+        "occasion_type": "none"
+      },
+      "account": {
+        "account_id": "A000455",
+        "account_age_days": 738,
+        "total_orders": 79,
+        "total_returns": 21,
+        "return_to_order_ratio": 0.266,
+        "prior_fraud_flags": 0,
+        "trust_tier": "medium"
+      },
+      "reason_text": "Didn't find the item, box situation, want money back.",
+      "image_ref": null,
+      "image_path": null,
+      "image_url": null
+    },
+    "precheck_passed": true,
+    "precheck_reason": "RET-ELEC: initial policy check passed; 6/7 days is not a hard-fail window breach.",
+    "features": {
+      "account_age_days": 738,
+      "total_orders": 79,
+      "total_returns": 21,
+      "return_to_order_ratio": 0.266,
+      "prior_fraud_flags": 0,
+      "order_value": 22401.25,
+      "days_since_delivery": 6,
+      "delivery_scan_confirmed": true,
+      "event_adjacent": true,
+      "category": "electronics",
+      "return_window_days": 7
+    },
+    "risk_score": 0.10762067678516762,
+    "text_analysis": {
+      "implausible": true,
+      "contradictory": false,
+      "sarcastic": false,
+      "rationale": "The claim that a high-value electronics item (22,401.25) was not found in the box is highly implausible given the delivery was confirmed six days ago and the item was purchased for an event, suggesting the package was received and handled."
+    },
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "Per the RET-ELEC policy, electronics are eligible for replacement only if defective, damaged, or the wrong item, and the customer's request for a refund due to box issues does not meet these criteria."
+    },
+    "image_check": {
+      "mismatch": "none",
+      "confidence": 0.0,
+      "note": "No image supplied; image check skipped."
+    },
+    "fused_fraud_confidence": 0.17762067678516763,
+    "verdict": "Escalate",
+    "justification_trail": [
+      "risk_score = 0.11 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 22401.25 (high), event_adjacent = true.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "Policy RET-ELEC: returned 6 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "Electronics are replacement-only under RET-ELEC; the stated reason is not a physical defect / DOA / wrong-item, so it is directed to the brand service centre \u2014 routing to human review.",
+      "fused_fraud_confidence = 0.18."
+    ],
+    "escalation_dossier": "Return R000455: review electronics return after 6 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 22401.25 (high), event_adjacent = true.; text_analysis.implausible = true (raises fraud confidence).; Policy RET-ELEC: returned 6 days after delivery (within the return window).; Policy window and condition evidence are compliant (lowers fraud confidence).; Electronics are replacement-only under RET-ELEC; the stated reason is not a physical defect / DOA / wrong-item, so it is directed to the brand service centre \u2014 routing to human review.",
+    "latency_ms": 0,
+    "run_log": []
+  },
+  "output": {
+    "return_id": "R000455",
+    "verdict": "Escalate",
+    "risk_score": 0.10762067678516762,
+    "fused_fraud_confidence": 0.17762067678516763,
+    "policy_citation": {
+      "clause_id": "RET-ELEC",
+      "text": "## [RET-ELEC] Electronics & mobiles \u2014 7-day replacement window\nMobiles, tablets, laptops, small home appliances and most consumer electronics are returnable within **7 days of delivery**. To apply this clause: if `days_since_delivery <= 7`, the return is within window. If `days_since_delivery > 7`, the request is outside window \u2014 reject, or escalate if only 1 day over and the account is otherwise trusted. Within window, a defective/damaged-on-arrival or wrong item is eligible for **replacement**; if no defect is confirmed, the customer is directed to the brand service centre. Only one replacement is provided per order unit."
+    },
+    "policy_assessment": {
+      "status": "violation",
+      "rationale": "Per the RET-ELEC policy, electronics are eligible for replacement only if defective, damaged, or the wrong item, and the customer's request for a refund due to box issues does not meet these criteria."
+    },
+    "justification_trail": [
+      "risk_score = 0.11 (primary fraud signal).",
+      "notable order/account attributes (context for the risk score): order_value = 22401.25 (high), event_adjacent = true.",
+      "text_analysis.implausible = true (raises fraud confidence).",
+      "Policy RET-ELEC: returned 6 days after delivery (within the return window).",
+      "Policy window and condition evidence are compliant (lowers fraud confidence).",
+      "Electronics are replacement-only under RET-ELEC; the stated reason is not a physical defect / DOA / wrong-item, so it is directed to the brand service centre \u2014 routing to human review.",
+      "fused_fraud_confidence = 0.18."
+    ],
+    "escalation_dossier": "Return R000455: review electronics return after 6 day(s). Driving signals: notable order/account attributes (context for the risk score): order_value = 22401.25 (high), event_adjacent = true.; text_analysis.implausible = true (raises fraud confidence).; Policy RET-ELEC: returned 6 days after delivery (within the return window).; Policy window and condition evidence are compliant (lowers fraud confidence).; Electronics are replacement-only under RET-ELEC; the stated reason is not a physical defect / DOA / wrong-item, so it is directed to the brand service centre \u2014 routing to human review.",
+    "latency_ms": 0
+  },
+  "elapsed_ms": 1425.4,
+  "input_fingerprint": "accd856754b2cbaa45a906080618cc00a4c07a9551090be13c8c23b53ead0b9e",
+  "source": {
+    "return_id": "R000455",
+    "account_id": "A000455",
+    "order_id": "O000455",
+    "category": "electronics",
+    "sku": "ELEC-817",
+    "order_value": 22401.25,
+    "order_date": "2026-07-24",
+    "account_age_days": 738,
+    "total_orders": 79,
+    "total_returns": 21,
+    "return_to_order_ratio": 0.266,
+    "prior_fraud_flags": 0,
+    "trust_tier": "medium",
+    "delivery_scan_confirmed": 1,
+    "event_adjacent": 1,
+    "occasion_type": "none",
+    "days_since_delivery": 6,
+    "return_window_days": 7,
+    "returnable": 1,
+    "image_ref": NaN,
+    "reason_tone": "evasive",
+    "reason_situation": "empty_box",
+    "reason_text": "Didn't find the item, box situation, want money back.",
+    "governing_policy_clause_id": "RET-ELEC",
+    "fraud_archetype": "none",
+    "scenario_archetype": "none",
+    "true_nature": "Legitimate"
+  }
+}
